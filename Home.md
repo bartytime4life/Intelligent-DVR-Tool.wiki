@@ -6,24 +6,39 @@
 
 A local camera-analysis foundation and visual review prototype from BARTA AI Solutions.
 
-[Visual tour](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour) · [Start here](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Getting-started) · [Wiki](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki) · [Test evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation)
-
-![Actual camera-wall interface, with generated sample scenes and a human review queue. No cameras are connected.](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/main/docs/media/cover.webp)
+[Visual tour](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour) · [Install for PC testing](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PC-testing) · [Start here](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Getting-started) · [Product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status) · [Wiki](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki) · [Test evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation)
 
 </div>
 
-> **Working prototype.** The interface below is real; its camera scenes, overlays and playback are simulated. Recording analysis is a separate offline CLI. Live camera operation, representative detection accuracy and the required **100-camera capacity remain unqualified**.
+**Local previews and recording review.** Monitor starts empty and can explicitly
+connect a browser webcam or a configured local DVR RTSP channel. Camera previews
+do not run AI. Explicit webcam clip capture now connects Monitor to local recording
+import, analysis, human review and downloadable reports. Recognition provides
+progress, cancellation and source-matched results. [Complete recording workflow](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/recording-workflow.md).
 
-## Watch the workspace unfold
+[Connect a webcam or DVR](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/local-camera-feeds.md) · [Analyze a recording](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/local-analysis-service.md) · [Record one LAN camera](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/lan-recording.md)
 
-![Animated walkthrough of the actual monitor, observation review, saved sample decision, zone editor and fictional 3D facility. These captured interface states are not live footage or measured detections.](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/main/docs/media/workspace-tour.gif)
+**October 30 review:** 61 verified defects fixed across review continuity,
+facility editing and the local service (Windows file handling, concurrent
+requests, same-account API access on Linux). [What changed](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/review-2026-10-30.md)
+· [Evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/review-fixes-2026-10-30/README.md). Follow-ups
+merged October 31 (#47–#50): faster review with local stills and keyboard
+shortcuts, zones drawn on camera stills with an analyzer-ready export, camera
+planning estimates, and specific failure causes with a local diagnostic log.
 
-*Five actual browser views, edited into a looping walkthrough. [Still-image tour](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour#still-image-tour) · [Capture provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/media/README.md).*
+**Opt-in LAN recording:** Recognition can explicitly start one configured RTSP
+channel, retain bounded sampled segments, analyze finalized recordings and reopen
+verified pairs. Storage pressure, retention, interrupted work and reconnects are
+visible. Service restart never starts recording. This pilot reconnects between
+segments; gapless archival recording and physical-camera acceptance remain open.
 
-| Observe | Make a decision | Plan the facility |
+Physical-device compatibility, independently measured recognition quality,
+tracking and **100-camera capacity remain unqualified**. Earlier generated-camera
+screenshots in the [historical tour](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour) document previous versions.
+
+| Monitor | Review | Plan |
 | --- | --- | --- |
-| Four-view wall, five selectable sample scenes, overlay controls and expanded views | Review observations, add notes, confirm or dismiss, search history and export decisions | Editable buildings, floors, rooms, labels, camera placement and estimated coverage |
-| [Explore the wall](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour#1-observe-the-scene) | [Follow a review](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour#2-review-the-evidence) | [Build a plan](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning) |
+| Explicit webcam / local RTSP previews, status, errors and disconnect | Source-matched recording results, human decisions, notes, export and Undo | Editable buildings, rooms and camera plans with estimated coverage |
 
 ## Put the space in motion
 
@@ -31,11 +46,11 @@ A local camera-analysis foundation and visual review prototype from BARTA AI Sol
 
 *A planned route, scrubbed across 31 captured states and played faster for this illustration. Proposed camera transitions are simulated and unverified. [Static view](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/main/docs/media/route-15.webp) · [Visibility-model limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning#visibility-model-and-evidence-limits).*
 
-- **Start from a map:** optional one-shot location suggestion, bounded search area, OpenStreetMap simple building drafts, dimensions and a review step before applying. An offline extract can be imported instead.
+- **Start from a map:** submit an address/place search, use a one-shot location suggestion or enter coordinates; review a bounded area and supported OpenStreetMap exterior drafts before applying. Choose a disclosed public/local service or import an offline JSON file.
 - **Start from a shape:** rectangle, L wing, T wing, U wing, cross, octagon or round, with editable dimensions and rotation.
 - **Refine the plan:** add floors, rooms and labels; place and aim cameras; inspect estimated ground-plane visibility; undo edits and export the plan.
 
-Footprints are approximate map geometry. Unknown heights/floors can be placeholders. Interiors are not inferred, and planning references do not establish code compliance. [Map and shape guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Maps-and-shapes).
+Footprints are approximate map geometry. Unknown heights/floors can be placeholders. Interiors are not inferred, and planning references do not establish code compliance. [Map and shape guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Maps-and-shapes) · [Address search and offline recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability).
 
 ## Set up a Linux or Windows machine
 
@@ -54,21 +69,32 @@ npm run dev -- --host 127.0.0.1 --port 4173
 
 Open the address Vite prints. **Monitor**, **Facility**, **Events**, **Zones**, **System** and **Settings** are the workspace areas. Start with the [five-minute walkthrough](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Getting-started).
 
-The browser prototype needs no subscription, paid inference, API key, camera credentials or remote backend. Review decisions, rules and plans save in this browser's localStorage; they are editable and can be lost when storage is cleared. Export anything you need to keep. The optional Google Font and explicitly enabled online maps are external requests. [Data boundaries](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data#where-data-goes).
+The browser prototype needs no subscription, paid inference, API key, camera credentials or remote backend. Review decisions, rules and plans save in this browser's localStorage; they are editable and can be lost when storage is cleared. Export anything you need to keep. The interface font is bundled; explicitly enabled online maps are the external requests. [Data boundaries](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data#where-data-goes).
+
+## Owner-PC qualification follow-up
+
+The [October 28 PC report](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/host-2026-10-28/README.md) records an isolated RTX 5080 trial, short public-feed loads up to 30 active sources and a 300-image person reference benchmark, including two rejected quality experiments. Recordings/images stayed local. This documents local experiments and unpublished work; it does not ship a GPU backend, establish field accuracy or qualify 100 cameras.
 
 ## Claims you can check
 
 | Claim | Evidence | Boundary |
 | --- | --- | --- |
-| Review, facility and System logic checks | **37 passed**, plus **4 packaging tests passed** on Linux and Windows | Automated tests cover their assertions; browser checks are recorded separately |
-| Python rules, evaluation, resource policy and synthetic inference checks | **Linux CI: 66 passed. Windows CI: 63 passed, 3 Linux-only skips.** Local: 58 passed, 8 skipped | [Machine-setup CI evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/hardware-2026-10-27/README.md#ci-follow-through) records the tested commit and native checks |
-| The production package builds | Fresh build completed | Vite reports a large lazy-loaded facility bundle; no load-time claim follows |
+| Review, facility and System logic checks | **46 frontend + 4 packaging tests passed** on each platform | [Audited baseline](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/facility-2026-10-27/README.md) binds results to commit `82c862c68735720b8840461fc624e8dbe148a53a` |
+| Python rules, evaluation, resource policy and synthetic inference checks | **Linux: 66 passed. Windows: 63 passed, 3 Linux-only skips** | Synthetic native-inference checks do not establish recognition quality |
+| Facility browser scenarios | **6 passed** in a separate Chromium job | Recorded geometry and mocked services; no live-provider or novice-user qualification |
+| The production package builds | Passed on Linux and Windows at that baseline | Vite reports a large lazy-loaded facility bundle; no load-time claim follows |
 | A pretrained YOLOX-S artifact previously ran through compatibility probes | [October 26 model report](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/model-qualification-20261026.md) and JSON receipts | Historical synthetic-input/recording smoke tests; no recognition-quality result |
-| The scheduler can be exercised with 100 synthetic source IDs | [Fresh load-model reports](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation) | Virtual time, assumed service costs and synthetic payloads; no camera throughput measured |
+| The scheduler can be exercised with 100 synthetic source IDs | [Fresh load-model reports](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/README.md) | Virtual time, assumed service costs and synthetic payloads; no camera throughput measured |
 
-The [machine-setup verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/hardware-2026-10-27/README.md) records **107 passing tests on Linux** and **104 on Windows**, with 3 explicit Linux-only skips on Windows. It includes local logs, source hashes, browser observations and limits. [Earlier documentation-refresh evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation) is retained separately. **No detector weights or representative recordings are bundled.**
+The [verification index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation) separates the latest audited application baseline (**116 passing tests on Linux; 113 on Windows with 3 skips**) from earlier dated runs. The six browser scenarios are reported separately. [Machine-setup evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/hardware-2026-10-27/README.md) and [earlier documentation-refresh evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/README.md) retain their original revisions and counts. **No detector weights or representative recordings are bundled.**
 
 ## From a recording to evidence
+
+**New: recording recognition review.** Add `--review-output` to the local analyzer,
+then open **Recognition** to match the original recording by SHA-256, inspect
+sampled person/object boxes and scene counts, and send rule observations to Events.
+[Run the complete pilot](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/recording-recognition.md). This is offline analysis;
+physical-device compatibility and independent recognition-quality qualification remain open.
 
 ```mermaid
 flowchart TD
@@ -93,6 +119,7 @@ Connection count, recording continuity, analysis cadence and visible browser til
 
 | I want to… | Read |
 | --- | --- |
+| Check implemented, simulated and pending scope | [Product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status) |
 | See what the program does | [Visual tour](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour) |
 | Try the prototype and preserve my work | [Getting started](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Getting-started) |
 | Draw buildings and place cameras | [Facility builder](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning) |
@@ -100,7 +127,7 @@ Connection count, recording continuity, analysis cadence and visible browser til
 | Understand evidence, storage and trust boundaries | [Architecture](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data) |
 | Analyze an approved recording locally | [Edge CLI](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/edge/README.md) |
 | Evaluate quality and false alerts | [Offline evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/offline-evaluation.md) |
-| Reproduce the published checks | [Verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation) |
+| Reproduce the published checks | [Verification index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation) |
 | Understand implementation priorities | [Roadmap](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Roadmap) |
 
 ## Checks and project terms
@@ -113,10 +140,14 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/check-docs.py
 ```
 
-Install `edge/requirements-test.txt` in an isolated Python environment to enable synthetic native-inference integration tests. Without them, those cases are explicitly skipped. Restricted runners can use the [single-process Node commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation#reproduce).
+Install `edge/requirements-test.txt` in an isolated Python environment to enable synthetic native-inference integration tests. Without them, those cases are explicitly skipped. Restricted runners can use the [single-process Node commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/README.md#reproduce).
 
-This repository does **not** currently assign a software license. No open-source licensing grant is implied by public availability. [Third-party notices](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/third-party-notices.md) cover separately licensed components and model sources; [SECURITY.md](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/SECURITY.md) describes the prototype boundary. Camera imagery is generated sample artwork, not a record of a real workplace.
+This repository does **not** currently assign a software license. No open-source licensing grant is implied by public availability. [Third-party notices](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/third-party-notices.md) cover separately licensed components and model sources; [SECURITY.md](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/SECURITY.md) describes the prototype boundary. Historical documentation imagery is generated sample artwork; the current Monitor starts empty and uses explicitly connected sources.
+
+### Local recording analysis
+
+Use the [local analysis application](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/local-analysis-service.md) to choose an approved recording, model and rules, start a bounded CPU job, follow progress, cancel and open source-matched results in Recognition. Inference and footage remain on the local computer; analysis starts only on request. This does not qualify live-camera operation, tracking, recognition accuracy or 100-camera capacity.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/README.md) · Documentation refresh: October 27, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/README.md) · Documentation refresh: October 29, 2026.

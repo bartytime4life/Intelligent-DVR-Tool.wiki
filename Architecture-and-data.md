@@ -1,34 +1,42 @@
 # Architecture, evidence and data
 
-[Home](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home) · [Edge CLI](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/edge/README.md) · [Security boundary](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/SECURITY.md)
+[Home](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home) · [Product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status) · [Edge CLI](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/edge/README.md) · [Security boundary](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/SECURITY.md)
 
 ## The current pieces
 
 ```mermaid
 flowchart TD
-  subgraph Browser["Browser prototype"]
-    A["Generated scenes + simulated observations"] --> B["Monitor / Events / Zones"]
-    B --> C["Browser-local decisions and rules"]
-    D["Facility metadata"] --> E["MapLibre + Three.js planner"]
-    E --> F["Local plan + explicit JSON export"]
-  end
-  subgraph Offline["Explicit local analysis"]
-    G["Approved recording + selected ONNX model"] --> H["OpenCV analyzer + rules"]
-    H --> I["Review receipt + optional frame trace"]
-    I --> J["Evaluation + independent annotations / reviews"]
-  end
-  I -->|"explicit receipt import"| B
-  K["Optional OSM data / tiles"] -->|"user-initiated request or extract import"| E
+  A["Explicit webcam permission"] --> B["Monitor video preview"]
+  C["Configured LAN RTSP channel"] --> D["Pinned relay + bounded CPU decoder"]
+  D --> B
+  E["Selected local recording + model/rules"] --> F["Bounded analysis job"]
+  F --> G["Existing analyzer + verified review bundle"]
+  G --> H["Recognition + human review"]
 ```
 
-This diagram describes implemented paths. The reusable scheduler and synthetic load model are separate preparation components; they are **not wired into the analyzer or a live ingest service**. The browser does not perform neural-network inference.
+Webcam video remains in the browser. DVR previews use the optional same-computer
+service and stop on disconnect, page exit, lease expiry or a processing limit.
+The [feed bridge](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/local-camera-feeds.md) does not connect to the analyzer or record
+video. The [local job service](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/local-analysis-service.md) separately connects
+Recognition selections to the existing analyzer and opens source-matched results.
+The optional [LAN recorder](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/lan-recording.md) uses the same relay/decoder and
+feeds verified, finalized segments into that job service. It retains matching
+source/results, has explicit Start/Stop and bounded storage, and exposes gaps
+between connections. The scheduler/load model remains separate preparation;
+tracking and 100-camera capacity are not implied. Facility plans are metadata,
+not calibrated camera feeds. The browser performs no neural-network inference.
 
 | Component | Source | Role |
 | --- | --- | --- |
+| Camera previews and clips | `src/LiveMonitor.jsx`, `src/clip-capture.mjs`, `edge/local_feeds.py`, `edge/feed_worker.py` | Explicit browser webcam and LAN RTSP preview; optional video-only browser webcam clip capture; no live inference |
+| LAN recording | `edge/lan_recorder.py`, `edge/segment_worker.py`, `src/LanRecorder.jsx` | Explicit one-source segment capture, bounded retention and existing CPU job dispatch; no discovery or automatic startup |
 | Workspace | `src/App.jsx`, `src/data.mjs` | Review, rules, local video preview, explicit receipt import |
+| Recording recognition | `src/RecognitionReview.jsx`, `src/recognition.mjs` | Explicit review bundle, original-file hash matching, paused sampled detections/counts and Event handoff; connects to the optional same-origin local job API |
 | Facility model | `src/facility.mjs` | Bounded plan validation, local-meter projection, estimated visibility and rehearsal |
 | Facility renderer | `src/FacilityBuilder.jsx`, `src/facility-map.mjs` | Guided controls, MapLibre and selected-camera Three.js volume |
-| Map starter | `src/FacilityStarter.jsx`, `src/facility-starter.mjs` | Common shapes, dimensions, bounded OSM drafts and source records |
+| Map starter | `src/FacilityStarter.jsx`, `src/facility-starter.mjs` | Common shapes, dimensions, reviewed simple ways/supported outer-only relations and source records |
+| Place search and services | `src/AddressSearch.jsx`, `src/facility-services.mjs` | Explicit submitted search, selectable public/local services and bounded responses |
+| Local recording jobs | `edge/local_service.py`, `edge/analysis_worker.py`, `src/LocalAnalysis.jsx` | Loopback selection catalog, one isolated CPU job, bounds, progress/cancel and source-matched result opening |
 | Analyzer | `edge/analyze.py`, `edge/model_profiles.py`, `edge/rules.py` | Explicit recording analysis and profile-bound decoding |
 | Evaluation | `edge/evaluation.py`, `edge/evaluate.py` | Annotation matching, review coverage and timing summaries |
 | Scaling preparation | `edge/scheduler.py`, `edge/capacity.py` | Fair bounded sample admission and virtual-time load simulation |
@@ -39,15 +47,22 @@ This diagram describes implemented paths. The reusable scheduler and synthetic l
 | --- | --- | --- |
 | Use sample workspace | Browser memory/localStorage | Generated artwork is not real evidence |
 | Preview a local video | Local browser object URL | Preview is not analysis; no upload is implemented |
+| Open recognition results + matching recording | Transient browser memory and local object URL | SHA-256 match before attachment; metadata and video never uploaded; selected observations can be explicitly imported into localStorage |
+| Start local analysis job | One explicit local folder, frozen input snapshots and same-computer HTTP result transfer; optional Linux private last-job recovery | Token/Host/origin checks; opt-in bounded same-computer recording import, no cloud inference; [restart storage](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/local-analysis-service.md#optional-linux-restart-recovery) is not continuous recording or a durable human-review database |
 | Run analyzer | Explicit local output files | No camera capture or model download |
 | Import receipt/plan | Browser memory/localStorage after validation | Bounds and declared fields are checked |
 | Export reviews/rules/plan | Explicit browser download | User-controlled file copies |
 | Enable online street map | OSM receives visible tile requests | Off by default; no bulk/offline tile downloads |
-| Load building drafts | Fixed Overpass provider receives selected bounds | No cameras, rooms or recordings sent by the adapter |
+| Submit address/place search | Selected Photon public demo or configured same-origin local search receives submitted text | No request while typing; no device-position bias, camera plan or recordings sent |
+| Load building drafts | Selected Private.coffee/OSM public Overpass or configured same-origin local service receives selected bounds | Explicit Load; no cameras, rooms, routes or recordings sent by the adapter |
+| Open offline OSM JSON | Browser file/paste review | Does not contact a footprint provider; online tiles remain a separate choice |
 | Use my location | Browser location service after a click | Review the suggestion; no continuous tracking |
-| Load optional font | Google Fonts, when available | External request with a system-font fallback |
+| Load interface font | Bundled with the app | No external request |
+| Send observations to Events from a matched recording or LAN segment | Small JPEG stills in this browser's IndexedDB | Drawn from the verified local recording; removed with their observations; never uploaded |
+| Use a still for zones | A re-encoded JPEG per rule plan in this browser's IndexedDB | Captured only on an explicit click; never uploaded; remove it with Remove still |
+| Choose a webcam | The device id in this browser's localStorage | Remembered for the next connection only; no frames stored |
 
-Local analysis does not make every optional browser asset/provider offline. See [SECURITY.md](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/SECURITY.md) and provider disclosures before enabling network features.
+Local analysis does not make every optional browser asset/provider offline. Default local paths are `/geo/search` and `/geo/overpass`; the operator must configure their fixed upstream services. The Sites Worker does not implement them. Same-origin routing does not certify downstream egress, and failure never silently switches to a public provider. See [service contracts](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability#local-and-offline-delivery), [SECURITY.md](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/SECURITY.md) and the provider disclosures.
 
 ## Evidence contracts
 
@@ -91,4 +106,4 @@ System adds explicit setup arithmetic and browser performance preferences. A rea
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/architecture.md) · Documentation refresh: October 27, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/architecture.md) · Documentation refresh: October 29, 2026.

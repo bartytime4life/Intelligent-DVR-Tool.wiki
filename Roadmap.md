@@ -1,6 +1,6 @@
 # Build the next claim with evidence
 
-[Home](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home) · [Verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation) · [100-camera plan](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/performance-100-cameras.md)
+[Home](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home) · [Product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status) · [Verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation) · [100-camera plan](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/performance-100-cameras.md)
 
 The minimum capacity goal is **100 simultaneously active cameras**. Five generated scenes are interface fixtures, not the product target.
 
@@ -8,12 +8,14 @@ The minimum capacity goal is **100 simultaneously active cameras**. Five generat
 | --- | --- | --- |
 | Review | Wall, queue, notes, history, rules and exports | Accessibility/mobile/long-session acceptance; durable authenticated records |
 | Facility | Buildings/floors/rooms/labels, cameras, estimates and rehearsal | Site measurements, optical calibration and qualified visibility |
-| Easy setup | GPS suggestion, area fields, OSM simple-way drafts, seven shapes | Live-provider qualification, complex geometry/holes, address search |
+| Easy setup | Submitted address search, GPS/numeric origin, rectangular area, selectable services, offline-file review, supported outer-only OSM relations, seven shapes | Live-provider/local-deployment and real-site qualification; holes/parts and polygon AOI; novice-user study |
 | Detection | Offline ONNX adapter; prior YOLOX-S compatibility probes | Independent labels, precision/recall, false alerts and held-out scenes |
 | Performance | Bounded scheduler, budgets, synthetic overload model | Sustained decode/inference/end-to-end rates on intended hardware |
 | 100-camera operation | Owner requirement and staged acceptance design | Ingest/recording/worker implementation and simultaneous-source qualification |
 
 ## Priorities and acceptance
+
+The [facility reliability guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability) records the implemented search/review path and its limits. Separately reported local AI work needs a matching source revision and test receipt before it joins this published baseline.
 
 1. **Define the workload.** Agree resolution, codec, recording/retention, analysis cadence, maximum delay, allowed loss and quality targets. “100 cameras” alone is not a sufficient benchmark.
 2. **Build representative evaluation.** Use approved recordings with independent labels and reviewed alert coverage. Separate tuning/final scenes. The synthetic corpus checks arithmetic only.
@@ -25,12 +27,60 @@ The minimum capacity goal is **100 simultaneously active cameras**. Five generat
 
 No finish dates or hardware guarantees are implied. Use [pilot scope](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/pilot-scope.md) for decisions and the [performance guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/performance-100-cameras.md) for budgets.
 
-## Read the load model correctly
+## Review follow-up — October 30, 2026
+
+The [full review](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/review-2026-10-30.md) fixed 61 verified defects on `main`. Its
+missed opportunities merged to `main` on October 31 as four pull requests, tested
+with synthetic fixtures and CI only:
+
+| PR | Deliverable | Acceptance before relying on it |
+| --- | --- | --- |
+| [#47](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/47) | Faster review: local stills, keyboard review, filters, CSV, bulk dismiss, explicit LAN send | Reviewer walkthrough on a real recording queue; physical webcam hot-plug |
+| [#48](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/48) | Zones drawn on camera stills; analyzer-ready rule export | A still from each physical camera at the analyzed resolution; exported rules exercised in a recorded analysis |
+| [#49](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/49) | Pixel-density distances, coverage/overlap metrics, camera drag/rotate, installer sheet | Site survey and lens/sensor data; estimates stay planning aids |
+| [#50](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/50) | Failure causes, diagnostic log, model reuse, timing-drift and eviction status, streaming hashing, hash-pinned installs | Sustained one-camera soak with the new status fields (pinned-hash installs pass Linux and Windows CI) |
+
+Next engineering steps: wait on worker exit instead of polling,
+design a recycled long-lived analysis worker, and decide whether rule timing
+should move from constant frame rate to measured receive times.
+
+## Recognition deployment path — October 29, 2026
+
+The owner prioritized real deployment of AI-assisted scene, person and object
+recognition. The immediate milestone is the [recording recognition pilot](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/recording-recognition.md):
+actual model output, original-source matching, sampled boxes/counts and human
+review in one workflow. The optional CUDA, worker supervision and outcome journal
+already have implementations and dated checks; those components are not yet a
+complete ingest/recording product.
+
+| Order | Deliverable | Acceptance before advancing |
+| --- | --- | --- |
+| 1 · Recording pilot | Implemented analyzer-to-Recognition handoff; metadata stays separate from footage | Exact-source match, actual person/object model execution, rejection/partial-state/browser checks and operator walkthrough |
+| 2 · Detection quality | Independently labeled, approved day/night/occlusion clips; held-out evaluation and scene-specific rules | Agreed per-class recall/precision and reviewed false alerts; record misses, not just visible successes |
+| 3 · One live source | Explicitly configured local ingest, recording, reconnect, retention and stop controls; connect inference/review | Continuous recording and visible gap/stale/drop accounting under disconnect, restart and disk pressure |
+| 4 · Person/object tracking | Short-lived within-camera track IDs and entry/exit/dwell evaluation | Labeled continuity/ID-switch metrics; no implied real-world identity; separate cross-camera evidence |
+| 5 · Staged deployment | 1 → 5 → 25 → 50 → 100 simultaneous sources | Accepted source resolution/codec/FPS/cadence, quality, latency, retention, sustained soak and recovery at each stage |
+
+Scene inventories and rule observations come first. Learned scene/behavior
+models require separate model/license selection and labeled acceptance. Host
+GPU visibility must be verified before CUDA measurements; synthetic storage
+improvements do not substitute for native inference or camera acceptance.
+
+## Read the historical load model correctly
 
 The fresh 100-source simulation offers 2,000 synthetic samples over ten virtual seconds. With eight assumed 650 ms workers it completes 144, replaces 1,780 and expires 76. With assumed 10 ms service it completes all 2,000. These are modeled outcomes, not measurements of either model or hardware.
 
-Both retain `concurrent_camera_capacity: unqualified`. Serving every source eventually does not satisfy an analysis cadence. [Raw reports and commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation#100-source-load-model).
+Both retain `concurrent_camera_capacity: unqualified`. Serving every source eventually does not satisfy an analysis cadence. [Raw reports and commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/README.md#100-source-load-model).
+
+## Facility acceptance follow-up — October 28, 2026
+
+Map pin/custom polygon AOI, v2 courtyards/raised bases, independent non-overlapping
+parts and native fixed-loopback delivery are implemented in the
+[facility follow-up](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability). Overlapping-part decomposition,
+installed services/live retrieval, field/device accuracy and the original three-flow
+novice comparison remain open. The [study kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/facility-novice-study.md) records
+imagery assistance as unavailable rather than replacing it with another flow.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/roadmap.md) · Documentation refresh: October 27, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/roadmap.md) · Documentation refresh: October 29, 2026.

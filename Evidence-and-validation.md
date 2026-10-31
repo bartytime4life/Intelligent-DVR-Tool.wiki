@@ -1,119 +1,91 @@
-# Evidence record · October 27, 2026
+# Verification index
 
-[Repository](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home) · [Visual tour](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-tour) · [Machine-readable summary](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/summary.json)
+[Review fixes, October 30](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/review-fixes-2026-10-30/README.md): PR #45/#46 on
+`main`, with local Node/Python/browser runs and green Linux/Windows CI, plus the
+follow-up PRs #47–#50 and the PC install kit fix in #52; synthetic fixtures only,
+not physical-device or capacity acceptance.
 
-This record describes fresh execution for the documentation refresh. Application, edge and test sources were synchronized from GitHub main **`5fbb604cd0a2962a0bb830fefe8475a161a9b737`**. [Source SHA-256 and Git blob hashes](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/source-hashes.json) identify the tested files. Documentation scripts and the new CI check are additional refresh changes.
+[Recording coverage, October 30](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/media-coverage-2026-10-30/README.md):
+strict decode/inventory checks, explicit early/corrupt failure and unverified
+coverage; generated-media evidence, with physical-camera acceptance separate.
 
-## What ran
+[Saved-recording sharpening comparison, October 30](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/enhancement-2026-10-30/README.md):
+paired native pixel/model checks, source preservation, separate evaluation,
+failure handling and recovery; physical-camera accuracy remains unqualified.
 
-| Check | Actual result | Evidence |
+[One-camera LAN recorder, October 30](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/lan-recorder-2026-10-30/README.md):
+controlled-source recording, native analysis and fault/recovery tests;
+physical-camera and sustained deployment acceptance remain separate.
+
+
+[Linux launcher recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/launcher-recovery-2026-10-29/README.md) records opt-in
+Start/Check, non-mutating storage inspection and extracted-kit restart testing.
+
+[Recording analysis restart recovery, October 29](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/analysis-recovery-2026-10-29/README.md):
+opt-in Linux last-job storage, native interruption and browser reopen checks;
+process restart evidence, not recording or power-loss durability.
+
+[Local feed integration, October 29](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/local-feeds-2026-10-29/README.md): webcam and
+RTSP preview lifecycle; synthetic transport tests, not physical-device acceptance.
+
+
+The [October 29 recording recognition check](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/recognition-2026-10-29/README.md)
+adds analyzer-to-browser review contracts and two actual bounded CPU recording
+runs. Recognition quality, live operation and 100-camera acceptance remain open.
+
+[October 28 facility follow-up](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/facility-2026-10-28/README.md): polygon selection,
+v2 courtyard/base geometry, bounded local delivery and novice-study preparation.
+Local checks and unresolved field/human acceptance are recorded separately.
+
+
+Reviewed October 28, 2026. [Product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status) · [Home](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home)
+
+## Latest audited application baseline
+
+The merged PR #11 revision is
+[`82c862c68735720b8840461fc624e8dbe148a53a`](https://github.com/bartytime4life/Intelligent-DVR-Tool/commit/82c862c68735720b8840461fc624e8dbe148a53a).
+Its October 27 runs passed **116 tests on Linux**, **113 on Windows with 3 skips**,
+and **6 separate Chromium facility scenarios**. The
+[baseline record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/facility-2026-10-27/README.md) includes exact run/job URLs,
+timestamped excerpts, machine-readable counts and evidence boundaries.
+
+“Latest audited” identifies the revision examined here. Later commits need their
+own CI checks; this index does not automatically certify future source or deployments.
+
+## Dated records
+
+| Record | Scope and results | Interpretation |
 | --- | --- | --- |
-| JavaScript domain/facility/starter tests | 27 passed; 0 failed, 0 skipped | [Node log](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/node-tests.log) |
-| Sites Worker packaging tests | 4 passed; 0 failed, 0 skipped | [Packaging log](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/sites-tests.log) |
-| Python unittest discovery | 55 run: 47 passed, 8 skipped, 0 failed | [Python log](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/python-tests.log) |
-| Production build | Completed; chunk-size warning retained | [Build log](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/build.log) |
-| Synthetic annotation evaluation | Completed; 4 annotated fixture frames | [Evaluation JSON](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/evaluation.json) |
-| 100-source overload and idealized models | Both completed, qualification remains unqualified | [Overloaded JSON](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/overloaded.json), [idealized JSON](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/idealized.json) |
-| Documentation integrity | Local links/heading targets, media hashes/byte budget and result/log consistency checked | `python3 scripts/check-docs.py`; rerun this check on changes |
+| [Disk-backed overload, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/durable-overload-2026-10-28/README.md) | Commit-cost attribution, bounded overload probe, 512-page checkpoint confirmation and legacy-reader recovery | Synthetic disk/IPC evidence; FULL retained; native CUDA admission blocked; no physical capacity claim |
+| [Durable cost profiling, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/profiling-2026-10-28/README.md) | Bounded phase timings, atomic bulk acknowledgment, reproducible synthetic probes and failure regressions | Local summaries interrupted by host loss; source-bound CI and owner native replay remain separate gates |
+| [Atomic journal batching, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/batching-2026-10-28/README.md) | Atomic terminal groups, unread index, repeated matched replay and native transaction exit windows | Full SQLite durability retained; consumer cadence is measured separately; no physical-camera, power-loss or exactly-once claim |
+| [Local outcome journal, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/journal-2026-10-28/README.md) | Optional durable dispatch/outcome records, parent-death cleanup, explicit acknowledgment and offline native checks | Process-exit recovery and at-least-once delivery; pending samples, per-camera rules, power-loss/recording durability and physical capacity remain unqualified |
+| [Linux process recovery, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/recovery-2026-10-28/README.md) | Optional spawned-process deadlines/restarts, real fault tests and offline native qualification | Explicit failed-sample accounting; polled deadlines and bounded replay do not qualify physical cameras, durable recording or an OS sandbox |
+| [Bounded local workers, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/workers-2026-10-28/README.md) | Explicit 1–4 execution adapter, native parity and 100-stream replay | Offline experiments with repeated public recordings; capacity, hard native-call cancellation and live-service acceptance remain open |
+| [Optional CUDA analyzer, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/cuda-2026-10-28/README.md) | Explicit backend; 86 Python passes in each CPU/GPU environment, 100-frame analyzer parity, 120-second 30-feed run and 50/100-stream replay | CPU default preserved; replay queue replacements expose unmet cadence, not qualified 100-camera capacity |
+| [Owner-PC continuation, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/host-2026-10-28/README.md) | CPU/GPU parity, 5/10/25/30 public-feed experiments, 300-image person benchmark and rejected crop/confidence trials | Local experiment records; media remains private, unpublished source is not promoted, field/sustained/100-camera acceptance remains open |
+| [Native execution/runtime repair, October 28](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/native-2026-10-28/README.md) | 77 Python passes with no skips; pinned pretrained probes and a 20-frame synthetic recording | Actual local CPU execution; synthetic inputs, no representative quality or owner-hardware/capacity result |
+| [Merged facility baseline](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/facility-2026-10-27/README.md) | 46 frontend + 4 packaging per platform; Python 66 Linux / 63 Windows + 3 skips; 6 separate Chromium scenarios | Software and mocked-service browser checks at the recorded merge revision |
+| [Machine setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/hardware-2026-10-27/README.md) | Earlier CI: 107 Linux / 104 Windows passes + 3 Windows skips | Retains its original implementation revision, local skips and target-machine limits |
+| [Documentation refresh](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/README.md) | Earlier CI: 86 passes; separate local run had 8 native skips | Retains historical source/media/simulation provenance |
+| [YOLOX qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/model-qualification-20261026.md) | Historical pretrained synthetic-input and generated-recording probes | Compatibility only; no representative detection-quality result |
 
-The local test executor used Node.js **22.13.1** and Python **3.14.4**. Native `cv2`, `numpy` and `onnx` were unavailable, so eight inference/profile integration tests skipped. Skips are not passes. This sweep did not obtain model weights or rerun the pretrained model. The existing CI installs native test dependencies on Python 3.12; its result must be read separately for the exact refresh commit.
+Local and CI environments can differ. Always retain discovered, passed, failed
+and skipped counts separately. Do not add browser results into a platform total
+without explaining that they come from a distinct job.
 
-Default Node test isolation did not expose the individual suite assertions in this restricted executor. An initial packaging invocation failed. The counted results come from the same test files rerun in single-process mode, with packaging checked after the completed build. The earlier attempts are not counted as successful suite runs. Normal ordered CI remains build → tests → packaging.
+## Reproduce and extend
 
-## Reproduce
+Run the commands in the dated record against its recorded source revision.
+For a documentation update, run `python3 scripts/check-docs.py` and
+`python3 scripts/build-wiki.py --check`. The wiki generator only writes repository
+mirrors; publication uses the separate wiki history.
 
-From the repository root:
-
-```bash
-npm ci
-npm run build
-npm test
-npm run test:sites
-python3 -m unittest discover -s tests -p 'test_*.py'
-python3 scripts/check-docs.py
-```
-
-Install `edge/requirements-test.txt` in an isolated Python environment for the native synthetic integration cases. These remain synthetic contract checks even when they pass.
-
-If the executor blocks child test processes, run the same JavaScript files in one process:
-
-```bash
-node --test --experimental-test-isolation=none \
-  tests/domain.test.mjs tests/facility.test.mjs tests/facility-starter.test.mjs
-node --test --experimental-test-isolation=none tests/sites-worker.test.mjs
-```
-
-Recreate reports using **new output paths**; the CLIs refuse to overwrite evidence:
-
-```bash
-python3 -m edge.evaluate \
-  --manifest tests/fixtures/evaluation/manifest.json \
-  --reviews tests/fixtures/evaluation/reviews.json \
-  --output /tmp/dvr-documentation-evaluation-new.json
-python3 -m edge.capacity --cameras 100 --sample-fps 2 --workers 8 \
-  --service-ms 650 --duration-seconds 10 \
-  --output /tmp/dvr-documentation-overloaded-new.json
-python3 -m edge.capacity --cameras 100 --sample-fps 2 --workers 8 \
-  --service-ms 10 --duration-seconds 10 \
-  --output /tmp/dvr-documentation-idealized-new.json
-```
-
-## 100-source load model
-
-Both simulations offer 100 source IDs × 2 samples/s × 10 virtual seconds = **2,000 synthetic samples**, using eight abstract workers and a 2-second dispatch-age bound.
-
-| Assumed service time per sample | Completed | Replaced by newer sample | Expired before dispatch | Modeled overload |
-| --- | ---: | ---: | ---: | --- |
-| 650 ms | 144 | 1,780 | 76 | Yes |
-| 10 ms | 2,000 | 0 | 0 | No |
-
-These counters come directly from the committed reports. Completion includes queue drain after the offered interval. Payloads are synthetic text, and the clock is virtual. No video decoding, model execution, camera networking, disk recording, GPU contention or browser workload is measured. The 10 ms row is an assumption, not an achieved optimization. Both reports keep actual camera capacity, hardware performance and recognition accuracy unqualified.
-
-The result is useful because it makes overload visible. Eventual service to all source IDs does not establish the requested analysis cadence. [Scaling design](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/performance-100-cameras.md).
-
-## Evaluation arithmetic
-
-The four annotated synthetic frames produce these fixture results:
-
-| Class | TP | FP | FN | Precision | Recall |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| person | 2 | 2 | 1 | 0.5 | 2/3 |
-| car | 1 | 1 | 0 | 0.5 | 1 |
-| bicycle | 0 | 0 | 0 | null | null |
-
-The supplied timing values produce p50=20 ms and p95=40 ms. Those values were **provided by the fixture, not measured by this run**. Its supplied false-alert decision yields 900/camera-hour from four seconds of synthetic coverage; that demonstrates a formula, not an operating false-alert rate. [Method and limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/offline-evaluation.md).
-
-## Browser observations
-
-Actual screenshots were taken from the existing local preview in a dedicated in-app browser tab. [Media provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/media/README.md) identifies the capture revision and matching main-branch display components. The restricted executor could not start another listening development server; no fresh exact-main production preview is claimed.
-
-| Interaction | Observed outcome | Scope |
-| --- | --- | --- |
-| Open Monitor and sample review dialog | Four-view wall, queue, rule, score and review controls rendered | Generated sample scenes |
-| Enter note and confirm Loading Dock observation | Queue changed 2 → 1; visible save message; history showed Confirmed | Browser-local sample decision |
-| Open Zones | Numeric geometry, dwell/threshold and save/simulate controls visible | Panel inspected; no new detector execution |
-| Open Facility | Map/3D buildings, camera inventory and six-step guide rendered | Fictional local-grid plan |
-| Scrub rehearsal 0 → 30 seconds | Marker, coverage text and timeline changed; at ~15 s C-07 was in estimated view | Planned route; no observed person |
-| Add L wing, U wing and Round | Building count changed 3 → 4; geometry/dimensions updated | Explicit planning inputs |
-| Undo each added shape | Original three-building plan restored; Undo became disabled | Demonstration edits reversed |
-| Expand OSM starter | Bounds, network disclosure, offline import and attribution visible | No live lookup, GPS or provider-availability test |
-
-The sweep did not complete mobile, screen-reader, room-drawing keyboard, long-session, live-provider or physical-camera acceptance. Existing room drawing requires a pointer. The sample date shown in captures is fixture text.
-
-## Build and review limits
-
-The fresh build emitted a lazy facility JavaScript chunk of about **1.79 MB minified / 476 kB gzip** and a Vite warning. This is a package-size observation, not a load-time or frame-rate measurement. Documentation media stays under a separate 3 MB integrity budget and is outside `public/`, so it is not added to application assets.
-
-A structured code/documentation review checked the refresh for changed runtime behavior, untrusted input, external media dependencies, fabricated screenshots, unsupported capability language and broken navigation. Runtime application/edge code is unchanged by the refresh; the new scripts only compose local screenshot artifacts and validate documentation. The CI workflow adds one standard-library documentation check. No full security scan or security certification is claimed.
-
-Historical model evidence remains in the [October 26 report](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/model-qualification-20261026.md) and its original JSON files. That evidence establishes a selected pretrained artifact's compatibility on synthetic inputs and a generated recording, not representative-scene accuracy, target-host latency, five-camera throughput or 100-camera operation.
-
-## CI follow-through
-
-Both [push CI](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/40559417348) and [PR CI](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/40559454533) completed successfully at refresh commit `a00c9c76a1ada57eb786a23778e1c1bcaab3547a`. GitHub's runner installed the native test dependencies. **27 JavaScript + 4 packaging + 55 Python = 86 tests passed, with no skips.** Build, documentation integrity and wiki-mirror checks also passed.
-
-[Machine-readable CI result](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/ci-results.json) · [Timestamped test-log excerpt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/ci-test-excerpt.log). This addendum updates the evidence presentation; application and edge code remain unchanged. Read the workflow for later documentation commits separately. Native cases use synthetic ONNX/recording fixtures and do not establish representative recognition accuracy, real camera compatibility or 100-camera throughput.
+For new application work, retain build, frontend, packaging, native Python and
+browser results with the exact tested SHA and environment. Representative
+recognition quality, target-host sustained performance, live-provider/local
+deployment and 100-camera operation each need their own acceptance evidence.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/2026-10-27/README.md) · Documentation refresh: October 27, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/README.md) · Documentation refresh: October 29, 2026.
