@@ -1,8 +1,14 @@
 # Dependable facility setup: implementation and qualification
 
+[Guide index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guide-index) · [Visual handbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook) · [Screenshot atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) · [Troubleshooting](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Troubleshooting)
+
+![Workflow diagram for facility setup reliability.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/facility.svg)
+
+**Quick path:** Locate and save the site → review a bounded footprint draft → apply deliberately → edit and export. Keep field acceptance separate.
+
 Updated October 28, 2026. This increment advances issue #6 with pointer location,
 custom areas, v2 courtyard/base geometry and an opt-in native local-service route.
-The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/facility-2026-10-28/README.md) separates
+The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/facility-2026-10-28/README.md) separates
 checks from field acceptance. **Issue #6 stays open:** arbitrary overlapping parts,
 live providers, installed regional services, real GPS/site accuracy and the novice
 comparison remain unqualified.
@@ -81,7 +87,7 @@ bytes, hashes, provenance and ODbL notice.
 
 ## Local and offline delivery
 
-The [native local-delivery guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/facility-local-delivery.md) describes fixed
+The [native local-delivery guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-map-services) describes fixed
 loopback Photon/Overpass routes for Vite development and preview. Native launchers
 use preview and inherit explicit operator environment settings. Services and
 regional databases must already be installed separately. Sites' Worker remains
@@ -91,7 +97,7 @@ Photon/Overpass or current-site completeness.
 
 ## Human acceptance
 
-Use the [novice study kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/facility-novice-study.md) to compare the original three
+Use the [novice study kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-study-kit) to compare the original three
 proposed flows with 5–8 novice users. Imagery assistance is unavailable and is never
 silently substituted with address/GPS/offline variants. The kit reports this as a
 blocked comparison. Targets are 80% unaided completion, median attempt duration
@@ -124,10 +130,10 @@ site requires. The 80%/three-minute novice targets remain untested.
 The October 28 audit also checked the merged-main runs at
 `82c862c68735720b8840461fc624e8dbe148a53a`: **116 passed on Linux; 113 passed and
 3 skipped on Windows**, plus **6 separate Chromium scenarios**. The
-[main-baseline record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/facility-2026-10-27/README.md) contains exact
+[main-baseline record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/facility-2026-10-27/README.md) contains exact
 run/job URLs, timestamped excerpts and distinct scripted effort observations.
 Earlier timings above remain attributed to their original run.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/facility-setup-reliability.md) · Documentation refresh: October 29, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/facility-setup-reliability.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

@@ -1,17 +1,23 @@
 # GPU selection, VRAM and acceleration
 
+[Guide index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guide-index) · [Visual handbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook) · [Screenshot atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) · [Troubleshooting](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Troubleshooting)
+
+![Workflow diagram for gpu planning.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/system.svg)
+
+**Quick path:** Keep the CPU path working → choose an explicit acceleration candidate → compare outputs and resource use on approved recordings.
+
 [Hardware](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Hardware-guide) · [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) · [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup) · [Resource controls](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls)
 
 **If you already own an RTX 5080, use it for the first qualification work.** Buying a larger GPU before measuring decode, inference and memory use could spend money on the wrong bottleneck. This recommendation is an engineering judgment, not a measured performance ranking.
 
 The analyzer defaults to **OpenCV CPU**. The explicit optional
 `--backend onnxruntime-cuda` route is limited to the pinned YOLOX-S profile and
-separate qualified runtime; see the [operator commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/edge/README.md#optional-explicit-cuda-backend)
-and [backend verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/cuda-2026-10-28/README.md). System's GPU
+separate qualified runtime; see the [operator commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Edge-CLI#optional-explicit-cuda-backend)
+and [backend verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/cuda-2026-10-28/README.md). System's GPU
 presets remain planning controls: they install no drivers, allocate no GPU
 memory and switch no inference backend. Hardware inventory alone does not prove acceleration.
 
-![Actual GPU and RAM planning controls in System. The values are editable planning assumptions, not measurements.](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/main/docs/media/gpu-setup.webp)
+![Actual GPU and RAM planning controls in System. The values are editable planning assumptions, not measurements.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/gpu-setup.webp)
 
 ## Candidate comparison
 
@@ -64,7 +70,7 @@ python -m edge.host --path . --gpu --output host-with-gpu-001.json
 
 Use the appropriate environment interpreter from the OS guide. This explicitly opts in to a fixed read-only `nvidia-smi` name/VRAM query with a five-second timeout. No clocks, power limits, persistence mode, driver installation or camera access are changed. If the utility is missing/fails, GPU inventory stays **unknown**, not zero. Import locally in System and review before copying VRAM into the draft.
 
-The [October 28 owner-PC trial](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/verification/host-2026-10-28/README.md#cpu-settings-and-isolated-gpu-agreement) measured an isolated RTX 5080 CUDA candidate and bounded public-feed loads. It preserves the production CPU route and does not qualify sustained capacity or field quality.
+The [October 28 owner-PC trial](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/host-2026-10-28/README.md#cpu-settings-and-isolated-gpu-agreement) measured an isolated RTX 5080 CUDA candidate and bounded public-feed loads. It preserves the production CPU route and does not qualify sustained capacity or field quality.
 
 ## Qualification before GPU adoption
 
@@ -87,4 +93,4 @@ No GPU purchase, accelerated backend or 100-camera operating claim is made by th
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/gpu-planning.md) · Documentation refresh: October 29, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/gpu-planning.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

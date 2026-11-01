@@ -1,5 +1,11 @@
 # Install for live PC testing
 
+[Guide index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guide-index) · [Visual handbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook) · [Screenshot atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) · [Troubleshooting](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Troubleshooting)
+
+![Workflow diagram for pc testing.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/start.svg)
+
+**Quick path:** Extract the PC kit → Install → prepare verified local models → Check → Start. Camera connections and inference remain explicit.
+
 This kit prepares an interactive **single-user local test installation** on
 Ubuntu 24.04 x86-64 or Windows 11 x64. It includes the built interface and local
 CPU service, including the pinned detector's candidate metadata and label order
@@ -8,7 +14,7 @@ from an extracted kit without borrowing files from a source checkout. Python,
 trained model weights, camera credentials and recordings
 are not included. This is a portable test folder, not a Windows MSI or automatically started recording service.
 
-After preparing analysis and a LAN source, the optional [one-camera recorder](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/lan-recording.md)
+After preparing analysis and a LAN source, the optional [one-camera recorder](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/LAN-recording)
 uses `--analysis --recorder-config local-recorder.json` on Linux or
 `-Analysis -RecorderConfig .\local-recorder.json` in PowerShell. It stays stopped
 until Start recording & analysis in Recognition. Its segment recovery works on
@@ -98,6 +104,17 @@ Python versions are not covered by these hashes.
 An incompatible existing .venv is refused and retained. Install in a fresh folder
 instead of deleting an environment you may need. Reinstall preserves
 local-feeds.json. After updating a source checkout, rerun Install to rebuild it.
+
+## macOS: source checkout
+
+There is no prebuilt Mac kit. On an Apple silicon Mac, follow the
+[Mac Install / Check / Start guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Mac-setup), including pinned dependencies,
+verified model preparation and backups before updates. **Install-Mac.command**
+preserves private data; **Check-Mac.command** tests software readiness without
+contacting devices; **Start-Mac.command** serves **http://127.0.0.1:4180/**.
+The worker has CPU-time and file-size limits but no memory cap on macOS.
+Physical camera/DVR compatibility, the one-camera LAN recorder and the hardware
+probe retain their separate platform and field-acceptance boundaries.
 
 ## First real-device test
 
@@ -291,10 +308,10 @@ Use `--check --analysis` / `-Check -Analysis` to validate the prepared catalog.
 Explicit `--recordings` and `--config` / `-Recordings` and `-AnalysisConfig`
 continue to support custom configurations. Recovery remains opt-in on Linux;
 add its existing `--state-dir` option when wanted. See
-[capture, analysis, reporting and retention](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/recording-workflow.md). The pinned
+[capture, analysis, reporting and retention](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recording-workflow). The pinned
 model source and license are recorded in
-[`edge/candidates/opencv-zoo-yolox-s-2022nov.json`](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/edge/candidates/opencv-zoo-yolox-s-2022nov.json).
+[`edge/candidates/opencv-zoo-yolox-s-2022nov.json`](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/edge/candidates/opencv-zoo-yolox-s-2022nov.json).
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/pc-testing.md) · Documentation refresh: October 29, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/pc-testing.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

@@ -1,5 +1,11 @@
 # Run on Windows
 
+[Guide index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guide-index) · [Visual handbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook) · [Screenshot atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) · [Troubleshooting](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Troubleshooting)
+
+![Workflow diagram for setup windows.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/start.svg)
+
+**Quick path:** Install prerequisites and the isolated PC runtime → prepare local models → run Check → Start the foreground loopback service.
+
 [Hardware and storage](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Hardware-guide) · [GPU plan](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/GPU-planning) · [Resource limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls) · [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup)
 
 Reference target: **Windows 11 Pro x86-64**, Node.js **22**, Python **3.12**, PowerShell and a WebGL-capable browser. Use a supported Windows release and qualified motherboard/NIC/HBA/GPU drivers. Microsoft's Windows 11 hardware requirements include UEFI/Secure Boot capability and TPM 2.0 [W1]. An OS license and hardware costs are separate from this project's subscription-free analysis stack.
@@ -70,7 +76,7 @@ For an explicitly approved recording/model and new output files:
   --trace-output 'R:\ApprovedPilot\trace-001.json'
 ```
 
-Paths are examples; validate the rule and ensure directories exist. The selected pretrained artifact must have the exact profile's verified hash. This example uses the default CPU route; the policy enforces OpenCV threads and decoded-frame count. It does not impose Windows CPU-rate, total-process-memory, disk-bandwidth or GPU-power limits. The [optional CUDA route](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/edge/README.md#optional-explicit-cuda-backend) was qualified only on the recorded Linux owner PC; Windows CUDA remains unqualified.
+Paths are examples; validate the rule and ensure directories exist. The selected pretrained artifact must have the exact profile's verified hash. This example uses the default CPU route; the policy enforces OpenCV threads and decoded-frame count. It does not impose Windows CPU-rate, total-process-memory, disk-bandwidth or GPU-power limits. The [optional CUDA route](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Edge-CLI#optional-explicit-cuda-backend) was qualified only on the recorded Linux owner PC; Windows CUDA remains unqualified.
 
 ## Windows containment boundary
 
@@ -86,4 +92,4 @@ Keep the future recording service and the interactive review UI separate. Qualif
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/setup-windows.md) · Documentation refresh: October 29, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/setup-windows.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

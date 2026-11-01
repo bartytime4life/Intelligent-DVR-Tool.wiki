@@ -1,5 +1,15 @@
 # Resource controls: what actually takes effect
 
+[Guide index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guide-index) · [Visual handbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook) · [Screenshot atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) · [Troubleshooting](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Troubleshooting)
+
+![Workflow diagram for resource controls.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/system.svg)
+
+**Quick path:** Enter workload assumptions → Apply workspace limits for browser behavior → Export analyzer policy for supported offline limits → measure actual use.
+
+![Actual System planning workspace with editable defaults, not detected hardware or benchmark results.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/system.jpg)
+
+*Merged source `2566d845`, clean local browser; [capture provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance).*
+
 [Hardware](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Hardware-guide) · [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) · [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup) · [GPU planning](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/GPU-planning)
 
 Open **System** in the main navigation, or use `/#system`. The page combines workload planning and explicit local limits. It has no privileged host-control API.
@@ -33,7 +43,7 @@ An imported snapshot never silently overwrites a plan. The explicit copy buttons
 
 ## Local policy contract
 
-The app's default export is shared with Python tests in [the contract fixture](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/tests/fixtures/resource-policy.json):
+The app's default export is shared with Python tests in [the contract fixture](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/tests/fixtures/resource-policy.json):
 
 ```json
 {
@@ -66,7 +76,7 @@ For `edge.analyze`, omitted `--threads` / `--max-frames` take policy values. Exp
 
 ## OS hard limits and future work
 
-The optional [Linux process adapter](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/performance-100-cameras.md#optional-linux-process-supervision)
+The optional [Linux process adapter](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan#optional-linux-process-supervision)
 is constructed explicitly by local application code. A policy-created scheduler
 does not start it or choose its factory, deadlines or restart budget. The adapter
 requires 1–4 scheduler slots and rejects larger counts; it does not silently
@@ -79,4 +89,4 @@ The 100-camera requirement remains a workload qualification target. Valid policy
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/resource-controls.md) · Documentation refresh: October 29, 2026.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/resource-controls.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
