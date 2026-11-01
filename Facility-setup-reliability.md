@@ -8,7 +8,7 @@
 
 Updated October 28, 2026. This increment advances issue #6 with pointer location,
 custom areas, v2 courtyard/base geometry and an opt-in native local-service route.
-The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/facility-2026-10-28/README.md) separates
+The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/facility-2026-10-28/README.md) separates
 checks from field acceptance. **Issue #6 stays open:** arbitrary overlapping parts,
 live providers, installed regional services, real GPS/site accuracy and the novice
 comparison remain unqualified.
@@ -130,10 +130,10 @@ site requires. The 80%/three-minute novice targets remain untested.
 The October 28 audit also checked the merged-main runs at
 `82c862c68735720b8840461fc624e8dbe148a53a`: **116 passed on Linux; 113 passed and
 3 skipped on Windows**, plus **6 separate Chromium scenarios**. The
-[main-baseline record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/facility-2026-10-27/README.md) contains exact
+[main-baseline record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/facility-2026-10-27/README.md) contains exact
 run/job URLs, timestamped excerpts and distinct scripted effort observations.
 Earlier timings above remain attributed to their original run.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/facility-setup-reliability.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/facility-setup-reliability.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

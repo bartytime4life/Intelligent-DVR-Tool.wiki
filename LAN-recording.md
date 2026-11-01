@@ -15,7 +15,7 @@ The source may be a DVR/NVR's documented RTSP channel or a standalone IP camera.
 
 **Qualification:** controlled-source tests are engineering evidence, not physical
 camera acceptance, recognition accuracy, continuous archival recording or a
-100-camera capacity claim. See the [verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/lan-recorder-2026-10-30/README.md).
+100-camera capacity claim. See the [verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/lan-recorder-2026-10-30/README.md).
 
 ## Configure and start deliberately
 
@@ -255,4 +255,4 @@ available for that later integration; this pilot adds no multi-camera claim.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/lan-recording.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/lan-recording.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

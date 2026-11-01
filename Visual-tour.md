@@ -20,7 +20,7 @@ This page is a dated visual tour of the software **and its earlier prototype**. 
 | ![Monitor first-run source selector at 390px](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/monitor-mobile.jpg) | ![Facility editor on 390px mobile test viewport](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/facility-mobile.jpg) | ![System capacity planner at 390px; values are defaults, not measured hardware](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/system-mobile.jpg) |
 | No automatic stream. | Long forms still require real touch testing. | Planner, not a host performance probe. |
 
-*Dated screenshots: [Chromium job 41263964836](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41263964836), source `9719eda`; 1440×1000 and 390×844 viewports. Full [source and file manifest](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/media/current/manifest.json). The successful 92 browser scenarios describe that revision and use controlled fixtures, not on-site acceptance.*
+*Dated screenshots: [Chromium job 41263964836](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41263964836), source `9719eda`; 1440×1000 and 390×844 viewports. Full [source and file manifest](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/media/current/manifest.json). The successful 92 browser scenarios describe that revision and use controlled fixtures, not on-site acceptance.*
 
 Later merged features are not pictured here: [guided training](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training), [consent-based enrollment and possible matches](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Person-enrollment), and [Mac setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Mac-setup). See [product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status) for their implementation and qualification boundaries.
 
@@ -78,4 +78,4 @@ The present software can run bounded local video tasks, but real webcam/DVR comp
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/visual-tour.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/visual-tour.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

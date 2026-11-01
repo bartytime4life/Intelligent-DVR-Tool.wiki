@@ -16,7 +16,7 @@ The later [November 1 guide collection](https://github.com/bartytime4life/Intell
 | Facility Studio · local plan editor | ![Facility Studio map-first interface with step selector and empty facility, desktop Chromium](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/facility-desktop.jpg) | ![Facility Studio step selector and map editor, mobile Chromium](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/facility-mobile.jpg) |
 | System · capacity planner | [System guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls) | ![System sizing planner on mobile browser; values are editable defaults](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/system-mobile.jpg) |
 
-Image provenance is bound to the [machine-readable manifest](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/media/current/manifest.json), including Git blob identities, dimensions, and the source CI job. JPEG captures are compressed documentation images, not pixel-faithful source recordings or detector output.
+Image provenance is bound to the [machine-readable manifest](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/media/current/manifest.json), including Git blob identities, dimensions, and the source CI job. JPEG captures are compressed documentation images, not pixel-faithful source recordings or detector output.
 
 ## Visual language
 
@@ -34,11 +34,11 @@ The diagrams are original, static SVGs with no scripts, external fonts, remote i
 
 ## Reproduce and audit
 
-1. Check out the screenshot's exact source commit; run the [Facility browser configuration](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/playwright.facility.config.mjs) with Chromium and offline fixture routing. See the [workspace audit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Workspace-audit-2026-10-31).
+1. Check out the screenshot's exact source commit; run the [Facility browser configuration](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/playwright.facility.config.mjs) with Chromium and offline fixture routing. See the [workspace audit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Workspace-audit-2026-10-31).
 2. Compare the saved `qa-local/workspace-audit` PNGs in the linked GitHub Actions artifact against these compressed JPEGs. They are reference thumbnails; crop, text antialiasing and compression can differ.
 3. Run `python3 scripts/check-docs.py` from the repository root. Its current-media checks verify each asset's exact Git blob hash and size, and enforce an independent visual-asset budget.
 4. Only claim real camera, storage, detector, map-source or physical-mobile readiness after the [field acceptance runbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Field-acceptance) has recorded actual operator and device results.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/media/current/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/media/current/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

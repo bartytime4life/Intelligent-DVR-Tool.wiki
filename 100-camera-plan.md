@@ -6,20 +6,20 @@
 
 **Quick path:** Specify recording, analysis and visible-tile workloads separately → measure one source → qualify staged loads on the intended host.
 
-[Evidence-led roadmap](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Roadmap) · [Fresh 100-source model results](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/2026-10-27/README.md#100-source-load-model) · [Architecture](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data)
+[Evidence-led roadmap](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Roadmap) · [Fresh 100-source model results](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/2026-10-27/README.md#100-source-load-model) · [Architecture](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data)
 
 Owner requirement, 2026-10-27: **at least 100 concurrently active cameras** in a
 locally deployed system without subscriptions or paid inference services. Five
 generated scenes are UI fixtures, not a product capacity limit. The
-[capacity target](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/edge/capacity-target.json) records this decision separately
+[capacity target](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/edge/capacity-target.json) records this decision separately
 from workload values still requiring pilot decisions.
 
 Current state: a single-recording analyzer with an explicit optional CUDA backend,
 hash-bound YOLOX profile, evaluation harness, reusable sample scheduler, bounded
 thread execution, optional Linux process supervision/local outcome journal and a synthetic load model. The
-[CUDA record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/cuda-2026-10-28/README.md) and
-[worker record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/workers-2026-10-28/README.md) retain measured scope.
-The [recovery record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/recovery-2026-10-28/README.md) covers the optional
+[CUDA record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/cuda-2026-10-28/README.md) and
+[worker record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/workers-2026-10-28/README.md) retain measured scope.
+The [recovery record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/recovery-2026-10-28/README.md) covers the optional
 process boundary. Live ingest, a recording service, distributed workers and
 100-camera hardware acceptance remain open.
 
@@ -100,7 +100,7 @@ journal persists dispatched outcomes. Per-camera rules and live recording remain
 separate work. Neither adapter changes analyzer CLI
 defaults or the browser's planning controls. Four sessions are an explicit
 tested candidate on one PC, not a new universal/default worker count. See the
-[dated comparison and limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/workers-2026-10-28/README.md).
+[dated comparison and limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/workers-2026-10-28/README.md).
 
 ## Optional Linux process supervision
 
@@ -183,7 +183,7 @@ network filter, enforce host RAM/VRAM quotas, authenticate APIs, connect cameras
 or record video. Results remain in memory unless the explicit journal below is used. The qualification runner separately denied
 IPv4/IPv6 for the parent and descendants. Full methods, actual fault injection,
 recovery measurements and limits are in the
-[dated recovery record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/recovery-2026-10-28/README.md).
+[dated recovery record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/recovery-2026-10-28/README.md).
 
 ## Optional local outcome journal
 
@@ -204,7 +204,7 @@ directory for recovery/inspection after a storage error. Process-exit tests are
 not power-loss, failing-disk, network-filesystem or backup qualification.
 
 Automatic checkpointing uses 512 pages while FULL commit synchronization stays
-enabled. The [disk-backed overload record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/durable-overload-2026-10-28/README.md)
+enabled. The [disk-backed overload record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/durable-overload-2026-10-28/README.md)
 measured a 7.19% median improvement over the prior 64-page cadence in a matched
 synthetic disk/IPC experiment. Sampled WAL storage increased; the threshold is
 not a file quota. This does not establish a native CUDA replay or physical-camera
@@ -297,7 +297,7 @@ one call. If handling fails, leave the batch unacknowledged and deduplicate on
 redelivery. Do not infer durable handling merely from reading or receiving a row.
 Choose freshness/retention limits for the application and continue polling workers
 frequently. This changes acknowledgment timing, not SQLite durability. The
-[batching qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/batching-2026-10-28/README.md) separates
+[batching qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/batching-2026-10-28/README.md) separates
 component changes from that consumer-policy experiment.
 
 Only **dispatched** samples are journaled. Pending, replaced, stale or budget-
@@ -306,7 +306,7 @@ parent. Source restart position, recording continuity, lifecycle diagnostics,
 per-camera rules and dwell state are not recovered. Processor/model configuration
 and startup proofs are not stored by this outbox; retain a separate run-bound
 manifest before interpreting results. See the
-[owner-PC journal and parent-crash record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/journal-2026-10-28/README.md)
+[owner-PC journal and parent-crash record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/journal-2026-10-28/README.md)
 for source bindings, forced-exit checks and measured replay cost.
 
 ## Reproduce the load model
@@ -403,4 +403,4 @@ to an operating capacity claim requires actual execution evidence and human revi
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/performance-100-cameras.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/performance-100-cameras.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

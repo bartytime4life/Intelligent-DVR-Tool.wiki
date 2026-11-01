@@ -92,4 +92,4 @@ Keep the future recording service and the interactive review UI separate. Qualif
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/setup-windows.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/setup-windows.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

@@ -43,7 +43,7 @@ read-only viewer account and a low-bandwidth substream at or below 1080p.
 
 1. Install the repository’s Linux or Windows local edge environment; see
    [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) or [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup).
-2. Copy [the example](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/edge/local-feeds.example.json) to `local-feeds.json` in
+2. Copy [the example](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/edge/local-feeds.example.json) to `local-feeds.json` in
    the repository root. This local filename is ignored by Git. Replace the example
    address/path with your DVR’s exact settings. Add one entry per channel.
 3. Restrict the file to your OS account (`chmod 600 local-feeds.json` on Linux).
@@ -111,7 +111,7 @@ preview.” Browser-visible tile count is separate from connection count.
 
 ## Evidence and boundaries
 
-The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/local-feeds-2026-10-29/README.md) separates
+The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/local-feeds-2026-10-29/README.md) separates
 synthetic transport/browser checks from physical-device acceptance. Tests use
 Chromium’s generated webcam and a bounded local RTSP/JPEG fixture with an auth
 challenge, actual TCP relay, OpenCV decoding and browser JPEG delivery. The
@@ -136,4 +136,4 @@ are not uploaded. No provider is enabled by default.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/local-camera-feeds.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/local-camera-feeds.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

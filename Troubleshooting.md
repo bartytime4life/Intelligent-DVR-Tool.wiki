@@ -42,4 +42,4 @@ recognition quality still require the separate [field runbook](https://github.co
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/troubleshooting.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/troubleshooting.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

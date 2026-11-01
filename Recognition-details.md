@@ -115,7 +115,7 @@ the intended codec. Unsupported/unmatched frames hide boxes. Ground-truth labels
 representative quality, live recording durability, operator acceptance and the
 100-camera target remain separate gates.
 
-[Dated local evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/recognition-2026-10-29/README.md) separates
+[Dated local evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/recognition-2026-10-29/README.md) separates
 actual model execution from synthetic contract/browser checks.
 
 ## Optional enrolled-person suggestions
@@ -208,4 +208,4 @@ Back/Forward; recognition metadata and footage are not encoded in URLs.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/recording-recognition.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/recording-recognition.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

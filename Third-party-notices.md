@@ -5,7 +5,7 @@
 - Phosphor React icons: https://github.com/phosphor-icons/react — MIT.
 - Inter font: https://github.com/rsms/inter — SIL Open Font License 1.1. The Latin
   variable subsets from `@fontsource-variable/inter` 5.3.0 are bundled in
-  `src/vendor/fonts/` with [the license](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/public/licenses/inter-LICENSE.txt).
+  `src/vendor/fonts/` with [the license](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/public/licenses/inter-LICENSE.txt).
 - React / React DOM: https://github.com/facebook/react — MIT.
 - Vite: https://github.com/vitejs/vite — MIT.
 - Optional OpenCV Python: https://github.com/opencv/opencv-python — see upstream
@@ -28,12 +28,12 @@ the licenses/notices included in each installed wheel. NVIDIA components have
 their own vendor agreements, including the CUDA Toolkit and cuDNN SDK terms;
 the repository does not relicense them. Exact dependency versions and usage
 limits are in the [CUDA operator guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Edge-CLI#optional-explicit-cuda-backend)
-and [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/verification/cuda-2026-10-28/README.md).
+and [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/cuda-2026-10-28/README.md).
 
 The optional OpenCV Zoo YOLOX-S candidate and its COCO80 class ordering are
 documented in [model qualification research](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Model-qualification-2026-10-26).
 The exact model directory states that all its files use Apache-2.0. The upstream
-license is preserved in [Apache-2.0-YOLOX.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/model-qualification/Apache-2.0-YOLOX.txt).
+license is preserved in [Apache-2.0-YOLOX.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/model-qualification/Apache-2.0-YOLOX.txt).
 Class names were transcribed from the pinned upstream demo; no trained weights
 or upstream runtime implementation are bundled. This third-party notice does
 not assign a license to BARTA's repository.
@@ -42,17 +42,17 @@ not assign a license to BARTA's repository.
 ## Facility editor
 
 - MapLibre GL JS 6.9.0 — BSD-3-Clause; full upstream combined notice:
-  [maplibre-gl-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/public/licenses/maplibre-gl-LICENSE.txt).
+  [maplibre-gl-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/public/licenses/maplibre-gl-LICENSE.txt).
 - Three.js 0.186.1 — MIT:
-  [three-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/public/licenses/three-LICENSE.txt).
+  [three-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/public/licenses/three-LICENSE.txt).
 - Terra Draw 1.38.0 and MapLibre adapter 1.5.0 — MIT, upstream commit
   `18ca034880232b8b618ef1ca843d8e0b6c82f1ab` from
   https://github.com/JamesLMilner/terra-draw. Compiled source snapshots are in
   `src/vendor/`; both retain full MIT headers. Full notice:
-  [terra-draw-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/public/licenses/terra-draw-LICENSE.txt).
+  [terra-draw-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/public/licenses/terra-draw-LICENSE.txt).
 - Room sketch includes polygon-clipping 0.15.7 (MIT), splaytree 3.2.3 (MIT)
   and robust-predicates 3.0.3 (Unlicense). Their complete upstream notices are
-  in [room-sketch-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/public/licenses/room-sketch-LICENSE.txt).
+  in [room-sketch-LICENSE.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/public/licenses/room-sketch-LICENSE.txt).
 - The optional online street map uses OpenStreetMap data and tiles. Visible
   attribution is supplied when enabled. Data and hosted tile-service terms are
   separate from the renderer license; see https://www.openstreetmap.org/copyright
@@ -77,4 +77,4 @@ privacy and source evaluation. Public Nominatim is not used by this app.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/97dc311bb4d81b1ff725c823fd7db47d4e98a7be/docs/third-party-notices.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/third-party-notices.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
