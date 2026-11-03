@@ -100,9 +100,11 @@ This catches persistent input changes, not hostile mutation-and-restoration.
 
 Person and other trained-class detection, simple sampled scene inventories,
 configured class-presence/dwell observations, and human inspection of matching
-source frames form one usable offline workflow. **Learned scene interpretation,
-behavior/anomaly classification, identity, within-camera tracking and cross-camera
-association are not implemented by it.** Scores are model outputs, not calibrated
+source frames form one usable offline workflow. Since November 1, 2026, new
+analyses also carry short-lived within-camera [tracks](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking#in-recognition)
+with per-track zone time. **Learned scene interpretation, behavior/anomaly
+classification, identity and cross-camera association are not implemented**, and
+tracking quality is unqualified. Scores are model outputs, not calibrated
 probabilities or findings of fact.
 
 A `partial` run remains prominently partial. New analysis uses a bounded strict
@@ -115,7 +117,7 @@ the intended codec. Unsupported/unmatched frames hide boxes. Ground-truth labels
 representative quality, live recording durability, operator acceptance and the
 100-camera target remain separate gates.
 
-[Dated local evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/recognition-2026-10-29/README.md) separates
+[Dated local evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/recognition-2026-10-29/README.md) separates
 actual model execution from synthetic contract/browser checks.
 
 ## Optional enrolled-person suggestions
@@ -208,4 +210,4 @@ Back/Forward; recognition metadata and footage are not encoded in URLs.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/recording-recognition.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/recording-recognition.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

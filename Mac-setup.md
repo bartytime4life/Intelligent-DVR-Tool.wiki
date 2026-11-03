@@ -25,7 +25,7 @@ bash Install-Mac.command
 ```
 
 This builds the interface, creates or reuses this checkout's Python 3.12 `.venv`,
-and installs the exact CPU packages in [requirements-macos.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/edge/requirements-macos.txt).
+and installs the exact CPU packages in [requirements-macos.txt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/requirements-macos.txt).
 Every wheel must match an official PyPI SHA-256. Unsupported platforms, changed
 downloads and incompatible existing environments are refused. Installation
 preserves `local-analysis/` and existing camera settings. It does not download
@@ -108,6 +108,9 @@ saves and camera permissions belong to that exact origin.
    their existing export controls. Browser localStorage/IndexedDB is **not**
    part of a checkout or folder backup. Keep using the same browser and origin;
    do not clear site storage during the update.
+   Combined training evidence also belongs to that browser and origin. Keep
+   that profile and port; exported training count receipts cannot restore the
+   scored evidence library. Save any pending session decision before refreshing.
 4. In the same checkout, update and rerun Install, Check, then Start:
 
    ```bash
@@ -131,14 +134,14 @@ does not perform a migration or replace its catalog.
 
 ## Evidence and limits
 
-The [Mac install workflow](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/.github/workflows/mac-install.yml) exercises a fresh
+The [Mac install workflow](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/.github/workflows/mac-install.yml) exercises a fresh
 source folder with spaces, a repeat install, preservation of private fixture
 files, readiness, a real local analysis of generated video/ONNX, duplicate launch,
 build refresh and restart. It also runs the application unit and packaging checks.
 Its artifacts contain synthetic test output only; no owner recordings, templates,
 credentials or pretrained weights are uploaded.
 
-[November 1 Mac verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/mac-setup-2026-11-01/README.md) separates
+[November 1 Mac verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/mac-setup-2026-11-01/README.md) separates
 the local pretrained/generated-clip checks from CI and real-device evidence.
 Mac workers have CPU-time and file-size limits but **no memory cap**. Native
 camera compatibility, sustained operation, recognition accuracy and 100-camera
@@ -147,4 +150,4 @@ hardware probe are separate; they are not enabled by these Mac entry points.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/setup-macos.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/setup-macos.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

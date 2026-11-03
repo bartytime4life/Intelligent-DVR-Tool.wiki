@@ -43,7 +43,7 @@ An imported snapshot never silently overwrites a plan. The explicit copy buttons
 
 ## Local policy contract
 
-The app's default export is shared with Python tests in [the contract fixture](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/tests/fixtures/resource-policy.json):
+The app's default export is shared with Python tests in [the contract fixture](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/tests/fixtures/resource-policy.json):
 
 ```json
 {
@@ -89,4 +89,4 @@ The 100-camera requirement remains a workload qualification target. Valid policy
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/resource-controls.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/resource-controls.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

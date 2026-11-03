@@ -13,7 +13,7 @@
 The analyzer defaults to **OpenCV CPU**. The explicit optional
 `--backend onnxruntime-cuda` route is limited to the pinned YOLOX-S profile and
 separate qualified runtime; see the [operator commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Edge-CLI#optional-explicit-cuda-backend)
-and [backend verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/cuda-2026-10-28/README.md). System's GPU
+and [backend verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/cuda-2026-10-28/README.md). System's GPU
 presets remain planning controls: they install no drivers, allocate no GPU
 memory and switch no inference backend. Hardware inventory alone does not prove acceleration.
 
@@ -70,7 +70,7 @@ python -m edge.host --path . --gpu --output host-with-gpu-001.json
 
 Use the appropriate environment interpreter from the OS guide. This explicitly opts in to a fixed read-only `nvidia-smi` name/VRAM query with a five-second timeout. No clocks, power limits, persistence mode, driver installation or camera access are changed. If the utility is missing/fails, GPU inventory stays **unknown**, not zero. Import locally in System and review before copying VRAM into the draft.
 
-The [October 28 owner-PC trial](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/host-2026-10-28/README.md#cpu-settings-and-isolated-gpu-agreement) measured an isolated RTX 5080 CUDA candidate and bounded public-feed loads. It preserves the production CPU route and does not qualify sustained capacity or field quality.
+The [October 28 owner-PC trial](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/host-2026-10-28/README.md#cpu-settings-and-isolated-gpu-agreement) measured an isolated RTX 5080 CUDA candidate and bounded public-feed loads. It preserves the production CPU route and does not qualify sustained capacity or field quality.
 
 ## Qualification before GPU adoption
 
@@ -91,6 +91,16 @@ No GPU purchase, accelerated backend or 100-camera operating claim is made by th
 - **G5:** [RTX PRO 4000 Blackwell SFF specifications](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/).
 - **G6:** [NVIDIA Video Codec SDK](https://developer.nvidia.com/video-codec-sdk), [codec support matrix](https://developer.nvidia.com/video-encode-decode-support-matrix).
 
+
+## Optional live CUDA first step
+
+Monitor now has an explicit CUDA preference for the pinned YOLOX-S model, with
+CPU default/fallback, one GPU worker and two total live sessions. See the
+[setup and resource contract](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU) and its
+[dated verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/live-gpu-2026-11-02/README.md).
+This does not qualify Windows/Linux live GPU execution, total VRAM consumption,
+physical cameras or sustained 100-camera operation.
+
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/gpu-planning.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/gpu-planning.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

@@ -21,6 +21,8 @@
 
 - [Camera sources](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources)
 - [Public webcams](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Public-webcams)
+- [Live AI and tracking](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking)
+- [Live GPU](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU)
 - [Recording workflow](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recording-workflow)
 - [Local analysis service](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service)
 - [Recognition details](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recognition-details)
@@ -54,6 +56,7 @@
 - [100 camera plan](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan)
 - [Field acceptance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Field-acceptance)
 - [Offline evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-evaluation)
+- [Tracking evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Tracking-evaluation)
 - [Offline qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-qualification)
 - [Pilot scope](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Pilot-scope)
 

@@ -97,4 +97,4 @@ The text above summarizes only the relevant specifications; final part selection
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/hardware-guide.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/hardware-guide.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

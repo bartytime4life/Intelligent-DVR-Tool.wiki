@@ -10,7 +10,7 @@ Owner decision, 2026-10-27: support **at least 100 simultaneously active cameras
 Five generated scenes remain sample UI assets. The capacity target is mandatory;
 the current single-recording adapter and offline scheduling tests do not qualify
 live 100-camera operation. See [performance preparation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan)
-and the [machine-readable target](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/edge/capacity-target.json).
+and the [machine-readable target](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/capacity-target.json).
 
 ## Service area
 
@@ -80,4 +80,4 @@ needs a separate transmission, cost and data-handling decision.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/pilot-scope.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/pilot-scope.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

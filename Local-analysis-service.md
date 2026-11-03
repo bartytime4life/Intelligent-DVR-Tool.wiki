@@ -247,7 +247,7 @@ copies so source verification is meaningful even when originals later change.
 
 ## Verification
 
-See [the dated evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/local-analysis-2026-10-29/README.md).
+See [the dated evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/local-analysis-2026-10-29/README.md).
 The new Chromium suite runs against this actual HTTP service with generated video
 and a synthetic constant-output ONNX model. Transport-fault scenarios are labelled
 separately from real native processing. No private recordings or trained model
@@ -255,4 +255,4 @@ weights are uploaded to CI.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/local-analysis-service.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/local-analysis-service.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

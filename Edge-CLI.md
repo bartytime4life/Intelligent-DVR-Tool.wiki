@@ -20,7 +20,7 @@ For read-only source/log reconciliation and an explicit workload-plan preflight,
 use the [offline qualification checklist](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-qualification).
 It runs separately from this analyzer and does not execute inference.
 
-[Architecture and data](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data) · [Evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-evaluation) · [Fresh verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/2026-10-27/README.md)
+[Architecture and data](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data) · [Evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-evaluation) · [Fresh verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/2026-10-27/README.md)
 
 This tool reads one explicitly supplied local recording. It does not connect to
 cameras, start background services, download models, send footage, or call an API.
@@ -32,6 +32,12 @@ frame-level traces with approved local labels, reports fixed-threshold per-class
 precision/recall and timing distributions, and computes false alerts per reviewed
 camera-hour only when all covered alerts have explicit decisions. Deterministic
 synthetic fixtures validate the infrastructure, not recognition quality.
+
+[Offline tracking evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Tracking-evaluation) adds MOTA, IDF1,
+HOTA, ID switches and timestamped errors from the same saved traces. It requires
+independent anonymous track labels on every sampled frame. Run
+`python -m edge.evaluate_tracking --manifest local-manifest.json --output new-report.json`.
+NumPy is the only numerical dependency; no camera, inference or review writes occur.
 
 The product requirement is now at least 100 simultaneous cameras. The
 [performance preparation guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan) documents
@@ -100,7 +106,10 @@ Replace the original `--labels` argument rather than supplying it twice. This
 enables offline analysis only, not automatic capture or operational acceptance.
 
 Add `--trace-output /private/pilot/trace.json` to retain sampled detections and
-per-frame timing for evaluation. `--threads 1` (default; range 1–8) explicitly
+per-frame timing for evaluation. Every run also links detections into short-lived
+tracks (`edge/tracking.py`, ByteTrack-style; see [live AI and tracking](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking)):
+traces mark tracked boxes with `track` and add a `tracking` record, and receipts
+carry a per-class summary. Track numbers are continuity estimates, not identities. `--threads 1` (default; range 1–8) explicitly
 selects OpenCV CPU thread count and, on the optional CUDA route, the ONNX Runtime
 CPU thread-pool limit. It is not a GPU, codec or OS resource quota. Receipt import remains unchanged. Evaluation
 traces are separate metadata files and are not browser receipts. See the
@@ -155,7 +164,7 @@ Receipts retain schema `intelligent-dvr.receipt.v1` and add `runtime` metadata
 for either backend. Existing event IDs/import behavior are preserved; the
 browser imports events and does not execute or select this backend. See
 [GPU guidance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/GPU-planning) and the
-[backend qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/cuda-2026-10-28/README.md).
+[backend qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/cuda-2026-10-28/README.md).
 
 The separate `edge.workers.LocalWorkers` adapter executes 1–4 explicitly
 supplied processors against the existing bounded scheduler. It is a local
@@ -169,17 +178,17 @@ startup/task deadlines, bounded result IPC and an explicit restart budget
 (default zero). It reports terminal sample failures instead of retrying them.
 This is a separate application component, not an analyzer flag or camera service.
 See the [supervision contract](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan#optional-linux-process-supervision)
-and [owner-PC recovery record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/recovery-2026-10-28/README.md).
+and [owner-PC recovery record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/recovery-2026-10-28/README.md).
 
 An explicit Linux `OutcomeJournal` can commit dispatch/outcome metadata on a
 private local disk before IPC/delivery. Reopening fails unresolved dispatches
 and retains unacknowledged terminal records; consumers acknowledge/prune
 explicitly. Parent-death cleanup kills the owned worker child. See the
 [journal contract and limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan#optional-local-outcome-journal)
-and [parent-crash qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/journal-2026-10-28/README.md).
+and [parent-crash qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/journal-2026-10-28/README.md).
 Available terminal responses can commit in atomic groups of up to four within a
 bounded poll; an unread index avoids scanning acknowledged history. See the
-[batching qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/batching-2026-10-28/README.md) for
+[batching qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/batching-2026-10-28/README.md) for
 matched measurements and atomic crash windows. SQLite durability is unchanged.
 This does not persist pending samples, recording continuity or per-camera rules.
 
@@ -239,4 +248,4 @@ Use [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-se
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/edge/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

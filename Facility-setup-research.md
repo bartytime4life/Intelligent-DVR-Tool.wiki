@@ -17,7 +17,17 @@ Increment delivered: the Locate site form now has an optional one-shot browser
 location suggestion, accuracy text, cancellation and manual fallbacks. The initial
 OSM simple-way draft importer, numeric search area and common shapes are now
 implemented; see [map-measurements-and-shapes.md](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Maps-and-shapes).
-Submitted address search, offline file review and complete outer-only relations are now implemented in the follow-up; see [facility setup reliability](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability) for current evidence. Holes/parts, imagery assistance and the novice-user study remain queued.
+Submitted address search, offline file review and complete outer-only relations are now implemented in the follow-up; see [facility setup reliability](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability) for current evidence. Holes/parts and the novice-user study remain queued.
+
+Increment delivered 2026-11-01: an opt-in [real map layer](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning#real-map-layer)
+for manual tracing — OpenStreetMap streets worldwide and public-domain USGS/NAIP
+aerial imagery for the contiguous U.S. — with **Find my site on the map**, a map
+preview of the suggested site and translucent buildings over imagery. This is
+display for human tracing only; imagery-assisted (automatic) outlines remain queued.
+The follow-up adds one-click **Find mapped buildings** after Save site: open
+OpenStreetMap footprints for the area around the site are drafted on the map,
+included or excluded by clicking, and added as one undoable edit (step 3 of the
+recommended experience, using the OSM adapter rather than a preprocessed release).
 
 ## Recommended experience
 
@@ -165,4 +175,4 @@ appeal alone. Refine failures and retest before calling the workflow validated.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/easy-facility-setup.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/easy-facility-setup.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

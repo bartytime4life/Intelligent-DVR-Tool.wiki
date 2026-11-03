@@ -15,7 +15,8 @@ The minimum capacity goal is **100 simultaneously active cameras**. The current 
 | Review | Wall, queue, notes, history, rules and exports | Accessibility/mobile/long-session acceptance; durable authenticated records |
 | Facility | Visual buildings, room sketching/wall edits, doorways/windows/stairs, cameras, estimates and rehearsal | Site measurements, optical calibration and qualified visibility |
 | Easy setup | Submitted address search, GPS/numeric/map-pin origin, rectangular or custom polygon area, selectable services, offline-file review, OSM relations with courtyards, raised bases and independent parts, seven shapes | Live-provider/installed local-service and real-site qualification; overlapping-part decomposition; novice-user study |
-| Detection | Offline ONNX adapter; prior YOLOX-S compatibility probes; [guided threshold tuning](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training) | Independent labels, precision/recall, false alerts and held-out scenes separate from tuning sessions |
+| Detection | Offline ONNX adapter; prior YOLOX-S compatibility probes; [guided threshold tuning](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training); [explicit live AI on Monitor tiles](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking) | Independent labels, precision/recall, false alerts and held-out scenes separate from tuning sessions |
+| Tracking | [ByteTrack-style short-lived tracks](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking) in live AI and recording traces, with per-track zone time | Identity-labeled held-out clips with MOTA/IDF1/HOTA and ID switches at the deployed sampling stride |
 | Enrolled-person suggestions | [Consent-gated local templates and explicit possible matches](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Person-enrollment) | Representative consented evaluation, false matches/misses, spoofing and deletion checks; no identity/access-decision claim |
 | Delivery | Linux/Windows PC kit and Mac Install/Check/Start with preservation checks | Physical host, codec, camera and recovery acceptance on each intended platform |
 | Performance | Bounded scheduler, budgets, synthetic overload model | Sustained decode/inference/end-to-end rates on intended hardware |
@@ -70,7 +71,7 @@ complete ingest/recording product.
 | 1 · Recording pilot | Implemented analyzer-to-Recognition handoff; metadata stays separate from footage | Exact-source match, actual person/object model execution, rejection/partial-state/browser checks and operator walkthrough |
 | 2 · Detection quality | Independently labeled, approved day/night/occlusion clips; held-out evaluation and scene-specific rules | Agreed per-class recall/precision and reviewed false alerts; record misses, not just visible successes |
 | 3 · One live source | Explicitly configured local ingest, recording, reconnect, retention and stop controls; connect inference/review | Continuous recording and visible gap/stale/drop accounting under disconnect, restart and disk pressure |
-| 4 · Person/object tracking | Short-lived within-camera track IDs and entry/exit/dwell evaluation | Labeled continuity/ID-switch metrics; no implied real-world identity; separate cross-camera evidence |
+| 4 · Person/object tracking | Implemented November 1: short-lived within-camera track IDs, per-track zone time and live AI on Monitor tiles ([guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking)); entry/exit events and track-triggered rules remain | Labeled continuity/ID-switch metrics; no implied real-world identity; separate cross-camera evidence |
 | 5 · Staged deployment | 1 → 5 → 25 → 50 → 100 simultaneous sources | Accepted source resolution/codec/FPS/cadence, quality, latency, retention, sustained soak and recovery at each stage |
 
 Scene inventories and rule observations come first. Learned scene/behavior
@@ -82,7 +83,7 @@ improvements do not substitute for native inference or camera acceptance.
 
 The fresh 100-source simulation offers 2,000 synthetic samples over ten virtual seconds. With eight assumed 650 ms workers it completes 144, replaces 1,780 and expires 76. With assumed 10 ms service it completes all 2,000. These are modeled outcomes, not measurements of either model or hardware.
 
-Both retain `concurrent_camera_capacity: unqualified`. Serving every source eventually does not satisfy an analysis cadence. [Raw reports and commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/2026-10-27/README.md#100-source-load-model).
+Both retain `concurrent_camera_capacity: unqualified`. Serving every source eventually does not satisfy an analysis cadence. [Raw reports and commands](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/2026-10-27/README.md#100-source-load-model).
 
 ## Facility acceptance follow-up — October 28, 2026
 
@@ -95,4 +96,4 @@ imagery assistance as unavailable rather than replacing it with another flow.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/roadmap.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/roadmap.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

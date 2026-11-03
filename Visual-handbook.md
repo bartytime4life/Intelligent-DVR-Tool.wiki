@@ -52,8 +52,10 @@ tell the difference. A fresh install connects no source automatically.
 
 For a first test, use the computer webcam. No microphone is requested. Local DVR
 channels need a reviewed private source configuration; public sources need
-provider permission and attribution. A preview does not run live AI.
-[Webcam and DVR setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources) · [Public webcams](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Public-webcams).
+provider permission and attribution. A preview runs live AI only after you press
+**Start AI** on its tile: boxes, numbered tracks and rule observations appear on
+the tile, and you choose which observations to send to Events.
+[Webcam and DVR setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources) · [Public webcams](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Public-webcams) · [Live AI](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking).
 
 ## 3. Analyze a clip
 
@@ -103,21 +105,16 @@ match the exact source file before overlays attach. See the
 
 ## 5. Improve detection
 
-![Camera check, guided prompts, then threshold comparison and explicit application.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/training.svg)
+Open **Train → Start session**, connect the camera, and follow the five prompts for 54 seconds. Review how often each setting found a person during the in-view prompts and flagged the empty room. You can preview a different threshold under **Advanced sensitivity**.
 
-![Actual Train landing page with detection tuning, person enrollment and readiness.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/train.jpg)
+Give the camera view a name and reuse it for repeat sessions. Select **Add this
+session to the combined evidence** after confirming all five prompts. Saving a
+decision retains those scores, so later matching sessions build on earlier
+examples. The scorecard replays saved recordings to guard against regressions.
 
-Open **Train → Start session**. Check the camera, connect it deliberately, and
-follow the on-screen sequence: in view, away, far across the room, partly hidden,
-then back in view. Keep the window in front so the recording and prompts stay
-together. The page imports and analyzes this session locally.
+Choose **Check on a new recording** for a 20-second check. Keep the same camera and view, follow the in-view and empty-room prompts, then confirm what happened. Apply a fresh improvement to future Recognition analyses, or keep your current setting. Download the JSON receipt to keep the counts and tested settings. [Training instructions and storage](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training).
 
-Inspect found/missed moments and false alarms, compare the proposed threshold,
-then choose **Use … from now on** or **Keep current setting**. Applying saves a
-new rule set; the detector weights are not retrained. Results describe this
-session and room. [Training instructions and storage](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training).
-
-![Actual camera-check step before connection, with microphone-off guidance and an explicit Connect camera control.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/training-camera-check.jpg)
+See the [dated camera-check and enrollment screenshots](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) for the November 1 interface.
 
 ## 6. Enroll with consent
 
@@ -214,4 +211,4 @@ existing analysis folder. See [updates and migration](https://github.com/bartyti
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/how-to.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/how-to.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

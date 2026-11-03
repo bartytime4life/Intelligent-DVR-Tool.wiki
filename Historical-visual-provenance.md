@@ -6,7 +6,7 @@
 
 ![Current Monitor and Facility have a verified screenshot archive that is distinct from this historical animation set.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/overview.svg)
 
-The [current visual atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) and [current media manifest](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/media/current/manifest.json) contain **five current tested-browser screenshots** and **six original illustrated SVG guides**. Current screenshot sources are tied to a named green Chromium job; all artwork is clearly labeled as a schematic, not live camera footage. The old animated screenshots below retain their exact October 27 source revision, test claims and asset hashes.
+The [current visual atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) and [current media manifest](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/media/current/manifest.json) contain **five current tested-browser screenshots** and **six original illustrated SVG guides**. Current screenshot sources are tied to a named green Chromium job; all artwork is clearly labeled as a schematic, not live camera footage. The old animated screenshots below retain their exact October 27 source revision, test claims and asset hashes.
 
 The five captures are fixed at PR #61 source `9719eda`; `current/` is a collection name, not a latest-release guarantee. They predate Train and enrolled-person suggestions. [Capture revision boundary](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PR61-visual-provenance) · [Later software status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status).
 
@@ -23,7 +23,7 @@ All interface pixels come from actual browser screenshots. No UI mockup or gener
 
 Captures were made October 27, 2026 in a desktop view in the in-app Chromium browser, from the existing local development preview. The displayed sample date (October 24) is fixture content, not the capture date. The screenshot dimensions are 1761×1292 pixels. No live camera, real facility, live GPS, provider retrieval or trained inference was recorded for these visuals.
 
-The preview source was local facility revision `2b6290e`; the displayed `App.jsx`, `FacilityBuilder.jsx`, `FacilityStarter.jsx`, facility model/map/starter and facility CSS blobs match main `5fbb604cd0a2962a0bb830fefe8475a161a9b737`. See [source hashes](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/2026-10-27/source-hashes.json). Other application text/style files were synchronized from main for the automated checks; this is not an exact production-deployment recording. Native development-server startup was unavailable in the restricted test executor, so the already-running preview was used.
+The preview source was local facility revision `2b6290e`; the displayed `App.jsx`, `FacilityBuilder.jsx`, `FacilityStarter.jsx`, facility model/map/starter and facility CSS blobs match main `5fbb604cd0a2962a0bb830fefe8475a161a9b737`. See [source hashes](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/2026-10-27/source-hashes.json). Other application text/style files were synchronized from main for the automated checks; this is not an exact production-deployment recording. Native development-server startup was unavailable in the restricted test executor, so the already-running preview was used.
 
 ## Recreate the media
 
@@ -34,7 +34,7 @@ The preview source was local facility revision `2b6290e`; the displayed `App.jsx
 5. With Pillow installed for documentation tooling, run `python3 scripts/build-docs-media.py`. The script resizes screenshots, adds external captions and encodes GIFs with a shared palette. It does not perform inference or draw replacement interfaces.
 6. Inspect all assets and refresh `manifest.json` hashes deliberately. Do not treat regeneration as a detector or capacity test.
 
-Raw source captures are transient and excluded from Git. Published media has SHA-256 hashes, dimensions and frame counts in [manifest.json](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/media/manifest.json). The three animations together are about 1.3 MB; they are documentation assets, not included in the application bundle. Static alternatives support readers who prefer no looping motion. GitHub's GIF renderer has no project-controlled reduced-motion setting.
+Raw source captures are transient and excluded from Git. Published media has SHA-256 hashes, dimensions and frame counts in [manifest.json](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/media/manifest.json). The three animations together are about 1.3 MB; they are documentation assets, not included in the application bundle. Static alternatives support readers who prefer no looping motion. GitHub's GIF renderer has no project-controlled reduced-motion setting.
 
 ## System workspace addition
 
@@ -45,8 +45,8 @@ or changed. The existing preview's static files were replaced with the fresh
 production build from this change; they are separate from the earlier facility
 captures described above. The selected RTX 5080, RAM, storage and power values
 are editable planning defaults, not detected hardware or benchmark results.
-See the [machine-setup verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/verification/hardware-2026-10-27/README.md).
+See the [machine-setup verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/hardware-2026-10-27/README.md).
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/media/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/media/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.

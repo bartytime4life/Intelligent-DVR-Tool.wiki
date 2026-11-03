@@ -32,7 +32,7 @@ records remain available without invented imagery.
 | Webcam clip | Record webcam clip → Stop recording → Open clip in Recognition | Opt-in bounded clip ready for a separately authorized local import and analysis job |
 | Local DVR | Configure local-feeds.json, restart, load/select a channel and connect | Bounded RTSP/TCP preview; actionable connection errors |
 | Recognition | Configure an approved recordings folder/model/rules; connect and explicitly analyze | Progress, cancellation and source-matched results using the existing analyzer |
-| Train: detection tuning | Follow the [guided session](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training) and compare thresholds | Saves a new rule set only when training writes are enabled and you apply it; does not retrain the detector |
+| Train · detection tuning | Name the camera view, record calibration and confirm its prompts. Repeat sessions with that view name, then check a proposed threshold on fresh footage. [Guided session](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training) | Matching confirmed sessions contribute together. A saved improvement must pass the fresh check and avoid regressions on earlier evidence. |
 | Train: person enrollment | Enable [enrollment](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Person-enrollment), obtain consent and capture the guided baseline | A deletable face template stays in the local service; Recognition can explicitly request possible matches for local jobs |
 | Events | Send a verified observation for review; add a note, confirm/dismiss and export | Decisions remain through workspace switches; no new simulated events |
 | Zones | Use a still from a Monitor preview, a Recognition frame or an image file, draw the zone and **Export analyzer rules** | A rule file the local analyzer accepts, in full-frame coordinates of that camera's image; no live inference implied |
@@ -40,8 +40,9 @@ records remain available without invented imagery.
 | System | Review the machine plan and apply 1/2/4 visible-tile limits | Selected live feed stays visible within the chosen limit |
 
 See [camera setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources), [recording analysis](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service),
-[Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) and [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup). Previews do not record or
-run live AI/tracking. Actual device compatibility and detection quality require
+[Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) and [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup). Previews do not record.
+[Live AI](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking) with short-lived tracks runs only after **Start AI**
+on a tile. Actual device compatibility, detection and tracking quality require
 separate testing.
 
 ![Schematic of data boundaries: temporary browser preview, local analysis service, human review and explicit export.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/current/data-boundary.svg)
@@ -55,6 +56,11 @@ changing the browser profile, port or installation. Keep credentials and footage
 out of exported planning/review metadata.
 
 Training rules and person templates live beside the local service catalog, while session clips remain in the recordings folder. Deleting a person template does not delete those clips. See [training storage](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training#what-is-saved-where) and [enrollment deletion](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Person-enrollment#storage-and-deletion).
+
+Combined training evidence stays in this browser, with room for 50 confirmed
+sessions. Keep the same browser profile and origin across updates. Older
+summary-only sessions stay in Past sessions; they cannot be pooled into the new
+scored library. Downloaded count receipts do not restore that library.
 
 Facility import validates before replacement, and Undo restores the previous
 edit. The [facility guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning) documents bounds and source fields.
@@ -83,4 +89,4 @@ show earlier generated scenes and are not the current startup experience.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/f57f1e0a0fe706fd9a67bfc99ad319ff9c197667/docs/getting-started.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/getting-started.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
