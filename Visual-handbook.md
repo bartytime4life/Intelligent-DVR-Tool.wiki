@@ -6,7 +6,9 @@
 
 *Illustrated overview, created with ImageGen. The instruction screenshots below
 show the actual application in a clean local test session; no private recordings,
-people, camera credentials or real site are pictured. [Visual provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance).*
+people, camera credentials or real site are pictured. Monitor and System images
+come from the [November 11 guided-experience review](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-experience-visual-provenance);
+other application screenshots are [dated November 1 references](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance).*
 
 Choose the job you want to finish:
 
@@ -16,13 +18,45 @@ Choose the job you want to finish:
 | See a camera | [2. Connect one source](#2-connect-one-source) | A deliberate preview |
 | Review a recording | [3. Analyze a clip](#3-analyze-a-clip) | Results matched to their source |
 | Make review decisions | [4. Review and export](#4-review-and-export) | Decisions, notes and an exported result pair |
-| Tune detection | [5. Improve detection](#5-improve-detection) | A new threshold rule for this view |
+| Tune detection | [5. Improve detection](#5-improve-detection) | A measured comparison, and a checked rule when improved |
 | Set a person's baseline | [6. Enroll with consent](#6-enroll-with-consent) | A local, deletable template |
 | Define an image region | [7. Draw zones](#7-draw-zones) | An analyzer-ready rules file |
 | Plan a site | [8. Build a facility](#8-build-a-facility) | A named, exportable plan |
 | Inspect pixels or ground geometry | [9. Inspect and calibrate](#9-inspect-and-calibrate) | Diagnostics and explicit calibration checks |
 | Budget the machine | [10. Plan resources](#10-plan-resources) | A resource plan and supported limits |
 | Update or move computers | [11. Preserve and update](#11-preserve-and-update) | Separate backups of browser and service data |
+
+## Find the next task
+
+On **Monitor**, **What’s next?** offers four direct paths: **Watch cameras**,
+**Analyze saved video**, **Keep DVR copies**, and **Plan coverage**. Watch cameras
+focuses **Connect source**; it does not connect anything. The other choices open
+their existing workspace and task panel.
+
+Choose **Find a task** in the header, or press **Ctrl+K** on Windows/Linux or
+**Cmd+K** on macOS; close any other open dialog first. Search for a job such as
+“video”, “notes”, “floor plan” or “GPU”; use Up/Down and Enter to open it, or
+Escape to close the finder.
+Choosing a task opens its workspace and relevant panel. Camera connections,
+recording and analysis still require their own explicit start controls.
+Cancel a leave warning to keep the current editor and search open.
+Folder backup and guided source setup need the PC DVR Companion or an
+analysis-enabled local service; the ordinary preview-only Start does not expose
+that service. Copy-only companion setup needs no detector model.
+
+| Find a task | Exact destination |
+| --- | --- |
+| Watch cameras | Monitor |
+| Record a LAN camera | Recognition → Record a LAN camera |
+| Back up saved DVR videos | Recognition → Use my existing DVR |
+| Analyze a recording | Recognition → Analyze a recording |
+| Open saved results | Recognition → Open saved results |
+| Review observations | Events |
+| Design facility coverage | Facility |
+| Set review zones | Zones |
+| Train recognition | Train; choose Start session or Enroll a person there |
+| Plan this machine | System |
+| Connections and local evidence | Settings |
 
 ## 1. Get ready
 
@@ -31,7 +65,7 @@ Choose the job you want to finish:
 Use [Mac Install / Check / Start](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Mac-setup), or the
 [Linux/Windows PC kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PC-testing). Run **Install**, then **Check**, then **Start**.
 Keep the Start terminal open. Use the address it prints: the Mac default is
-**http://127.0.0.1:4180/**; the PC kit default is **http://127.0.0.1:4173/**.
+**http://127.0.0.1:4180/**; the PC kit default is **http://127.0.0.1:4298/**.
 
 For recognition and training, prepare the verified local models and catalog
 first. A browser-only preview can display the interface while the local analysis
@@ -42,7 +76,7 @@ tell the difference. A fresh install connects no source automatically.
 
 ![Three source choices: computer webcam, a configured private LAN DVR, or a permitted public HTTPS webcam.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/sources.svg)
 
-![Actual Monitor start screen showing the three source cards and no receiving camera.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/monitor.jpg)
+![November 11 Monitor with task shortcuts, three source choices and no receiving camera.](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/df6377f032b91f9bae49c7786af501bc72ce068e/docs/media/guided-experience-2026-11-11/04-monitor-after.jpg)
 
 1. Open **Monitor** and choose **Computer webcam**, **Local DVR / IP camera** or
    **Approved public webcam**. **Connect source** opens the same choices.
@@ -51,10 +85,20 @@ tell the difference. A fresh install connects no source automatically.
 3. Check the receiving status and moving image. Use **Disconnect** when done.
 
 For a first test, use the computer webcam. No microphone is requested. Local DVR
-channels need a reviewed private source configuration; public sources need
-provider permission and attribution. A preview runs live AI only after you press
+channels need an authorized channel configuration. Use the PC DVR Companion or
+an analysis-enabled service with camera setup enabled. If no channel is listed, choose
+**Add camera or DVR source** in Monitor's DVR chooser. It opens
+**Recognition → Use my existing DVR → Connect an IP camera or LAN DVR**.
+Choose **Connect to this computer** if requested, enter the documented channel
+details and **Save camera source**. Return to Monitor, load the saved channel,
+then **Connect DVR channel**. Saving starts no connection or recording.
+For other local launchers, follow the [source configuration guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources).
+
+Public sources need provider permission and attribution. A preview runs live AI only after you press
 **Start AI** on its tile: boxes, numbered tracks and rule observations appear on
 the tile, and you choose which observations to send to Events.
+If a service restart expires the live AI session, use **Check again**, then choose
+**Start AI** separately; the recheck does not resume inference automatically.
 [Webcam and DVR setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources) · [Public webcams](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Public-webcams) · [Live AI](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking).
 
 ## 3. Analyze a clip
@@ -64,8 +108,8 @@ the tile, and you choose which observations to send to Events.
 1. In Monitor, explicitly **Record webcam clip**, then **Stop recording** and
    **Open clip in Recognition**. Or begin with an approved recording already on
    this computer.
-2. In **Recognition**, **Connect local analysis**. Import the selected file if
-   needed, then choose the recording, model and rule set.
+2. In **Recognition → Analyze a recording**, **Connect local analysis**. Import
+   the selected file if needed, then choose the recording, model and rule set.
 3. Press **Analyze recording**. Read progress and any complete/partial label;
    **Cancel analysis** stops an unwanted job.
 4. Successful results open with the matching analyzed recording. A decoding,
@@ -78,8 +122,12 @@ the controls. It demonstrates the workflow, not detector accuracy.*
 
 Importing copies a recording locally; it does not start inference. Save both the
 recognition JSON and its exact analyzed recording for later reopening.
+To preserve finished OEM recordings instead, choose **Keep DVR copies** on
+Monitor or **Recognition → Use my existing DVR** in the companion or prepared
+analysis service. Connect, choose separate source
+and backup folders, save them, then deliberately **Start backup**.
 [Complete recording workflow](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recording-workflow) · [Coverage labels](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recording-coverage)
-· [Optional one-camera LAN recorder](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/LAN-recording).
+· [OEM backup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup) · [Optional one-camera LAN recorder](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/LAN-recording).
 
 ## 4. Review and export
 
@@ -90,9 +138,15 @@ recognition of a person in this image.*
 
 Inspect sampled frames and boxes before sending observations to **Events**.
 Review the original source, make a confirm/dismiss decision and add a useful
-note. Use the queue filters and review shortcuts when helpful; keep **Undo**
-available when correcting a decision. Return to Recognition to export a printable
+note. Use the queue filters and review shortcuts when helpful. Reopen an
+observation to correct its decision; bulk dismissal and queue clearing have their
+own **Undo** controls. Return to Recognition to export a printable
 report, JSON or CSV with the current review state.
+
+Use **Save note** to keep an explanation without changing the observation's
+decision. Unfinished notes stay available through **Review note drafts** while
+you move around this tab; save or download them before closing it. Removed or
+changed evidence leaves a read-only draft for recovery.
 
 ![Actual sampled-count report with explicit download and save controls for the generated example.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/recognition-report.jpg)
 
@@ -103,9 +157,21 @@ are model outputs, not probabilities or proof of identity. Imported results must
 match the exact source file before overlays attach. See the
 [review desk guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Review-and-events) and [Recognition details](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recognition-details).
 
+Opening a new file or result cannot let a slower earlier download replace your
+newer choice. Leaving Recognition or hiding the page cancels a pending review
+opening and preserves the loaded review. Return and retry explicitly using
+**Open results again**/**Open results**, **Review backup**, **Review segment**,
+or by selecting the file again, as appropriate. This does not stop background analysis, backup or
+LAN recording; use their own **Cancel analysis**, **Stop backup** or
+**Stop recording & analysis** control when needed.
+
 ## 5. Improve detection
 
 Open **Train → Start session**, connect the camera, and follow the five prompts for 54 seconds. Review how often each setting found a person during the in-view prompts and flagged the empty room. You can preview a different threshold under **Advanced sensitivity**.
+
+Your manually chosen **Trial detection threshold** and expanded controls remain
+when you change whether to include combined evidence. **Reset to suggested …**
+returns to the recommendation. A fresh check keeps its tested threshold fixed.
 
 Give the camera view a name and reuse it for repeat sessions. Select **Add this
 session to the combined evidence** after confirming all five prompts. Saving a
@@ -183,12 +249,18 @@ quality or identity from an image. [Image diagnostics](https://github.com/bartyt
 
 ![Budget camera and retention needs, apply supported limits, then measure on intended hardware in stages.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/system.svg)
 
-![Actual System workspace with editable planning defaults, not measured hardware results.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/system.jpg)
+![November 11 System workspace showing recording/storage and camera-wall settings before optional advanced controls.](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/df6377f032b91f9bae49c7786af501bc72ce068e/docs/media/guided-experience-2026-11-11/06-system-after.jpg)
 
-Use **System** to enter recording, retention and processing needs. Review storage,
-RAM/VRAM and power arithmetic. **Apply workspace limits** applies supported
-browser limits; **Export analyzer policy** is a separate action for supported
-offline analyzer controls. Save the setup plan for future review.
+Use **System** to enter recording and retention needs, then choose 1/2/4 visible
+camera-wall tiles and overlay scale. Expand **Advanced planning details** for
+processing limits, GPU/VRAM, memory, power and host comparison. Collapsing keeps
+all entered values; its summary shows **Unapplied advanced changes** when needed.
+Validation errors and planning warnings stay outside that section. Cancel a
+leave warning to retain an unapplied draft.
+
+**Apply workspace limits** applies supported browser limits; **Export analyzer
+policy** is a separate action for supported offline analyzer controls. Use
+**Export setup plan** to preserve the whole plan for future review.
 
 The page does not provision drives, start recording, activate a GPU or benchmark
 your machine. Test one authorized source before advancing toward 5/25/50/100.
@@ -211,4 +283,4 @@ existing analysis folder. See [updates and migration](https://github.com/bartyti
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/how-to.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/how-to.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
