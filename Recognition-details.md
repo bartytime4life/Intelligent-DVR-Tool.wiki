@@ -11,12 +11,31 @@ progress, cancellation and automatic source-matched result opening. See
 [local analysis setup and limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service). The command-line
 workflow below remains available for existing receipt users.
 
+Recognition starts with **Analyze a recording**. Use the task chooser to switch
+to **Use my existing DVR**, **Record a LAN camera**, or **Open saved results**.
+Only the selected setup is shown; switching keeps pending folder edits, jobs and
+the loaded review. Choosing a task does not start copying, recording or inference.
+The backup card reports running or unavailable status even while another task is
+shown. After a recorder connection fails, **Recording status unknown** remains
+visible across workspaces until a successful refresh confirms its current state.
+
+All result sources share the current review-opening request. A slower LAN,
+backup or local-job download cannot replace a newer results-file choice or
+recording match, including when the newer file is rejected. The previous review
+remains available. Leaving Recognition or hiding the page cancels review
+openings (including pending file reads and downloads); background analysis,
+recording and backup jobs retain their own explicit Stop/Cancel controls.
+Reopen a result deliberately when ready. A delayed reconnect also retains the
+request order from before its service response, so it cannot open an older job
+over a newer file choice that is still being read.
+
 [Home](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home) · [Analyzer](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Edge-CLI) · [Deployment path](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Roadmap#recognition-deployment-path--october-29-2026)
 
 The implemented local milestone is a bounded **one-recording recognition and human
 review workflow**. The analyzer runs the selected local model; the Recognition
 workspace displays its actual sampled detections against the matching recording.
-The Monitor workspace still contains generated samples.
+Monitor starts empty and offers explicitly connected sources; preview and live AI
+remain separate from this recording workflow.
 
 ## Run one approved recording
 
@@ -47,15 +66,15 @@ filenames for each run:
   --review-output receipts/pilot-01-review.json
 ```
 
-The optional CUDA backend remains an explicit selection in its separately
-qualified environment, with no automatic fallback. The local application job
-service uses CPU; its model/rule selectors do not select a CUDA backend. A trace can still be requested independently with
+This explicit command uses CPU. The local application prefers its configured GPU
+backend with a visible CPU fallback; see the [local GPU guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU) for
+selection, overrides and execution evidence. A trace can still be requested independently with
 `--trace-output`; review output contains its own trace without needing that flag.
 
 ## Review what the detector observed
 
 1. Open **Recognition** (or the local application's `/#recognition` route).
-2. Choose the generated `pilot-01-review.json`.
+2. Choose **Open saved results**, then open the generated `pilot-01-review.json`.
 3. Choose the **original** recording. The browser computes its SHA-256 and
    requires an exact match before attaching footage or boxes.
 4. Use Previous/Next sample or the sample slider. Boxes and class/score labels
@@ -73,7 +92,8 @@ between workspaces retains them and pauses hidden playback; page reload/close
 releases the browser session. Reconnecting to a running local service can reopen
 its retained result. Imported event decisions use existing localStorage and need
 explicit export for a backup. The optional local job API requires explicit start;
-there is no footage upload, camera connection or installed background service.
+same-computer imports and result transfers stay local, with no remote footage
+upload, automatic camera connection or installed background service.
 Existing optional fonts/maps retain their documented destinations.
 
 ## Contract and bounds
@@ -86,9 +106,9 @@ checks source/model/labels/rules hashes again before publishing a review run.
 This catches persistent input changes, not hostile mutation-and-restoration.
 
 - Review file: 32 MiB; at most 10,000 sampled frames and 100,000 detections.
-- Original recording in the browser: 512 MiB. Hashing uses a bounded full-file
-  buffer and requires a secure context (localhost or HTTPS). Split larger sources
-  before analysis. Outputs hold metadata only; recordings/models are not copied.
+- Original recording in the browser: 512 MiB. Hashing reads 4 MiB slices and uses a
+  worker when available, with a bounded-slice fallback. Split larger sources before
+  analysis. Outputs hold metadata only; recordings/models are not copied.
 - Rendered boxes/score rows: first 200 per selected frame; a visible notice
   reports truncation while counts include all detections above the display score.
 - Outputs are exclusively created and cleaned up after a normal write failure.
@@ -117,7 +137,7 @@ the intended codec. Unsupported/unmatched frames hide boxes. Ground-truth labels
 representative quality, live recording durability, operator acceptance and the
 100-camera target remain separate gates.
 
-[Dated local evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/recognition-2026-10-29/README.md) separates
+[Dated local evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/recognition-2026-10-29/README.md) separates
 actual model execution from synthetic contract/browser checks.
 
 ## Optional enrolled-person suggestions
@@ -144,6 +164,48 @@ recognition imports preserve existing decisions and notes for matching evidence.
 A reused ID with different source/model/observation fields is rejected. Queue
 capacity is 1,000 records across model and sample observations. Every insertion
 refuses overflow without truncating older records.
+
+While **Saving stills…** appears, **Cancel sending to Events** stops the handoff
+and keeps your loaded review available. Repeated Send clicks cannot start a
+second transfer. Replacing the results or matching recording, leaving Recognition
+or hiding the page also cancels the active Send. Returning keeps the loaded
+recording and samples; sending again is explicit. A transfer that cannot finish
+within two minutes releases its controls and reports that nothing was sent.
+
+Cancellation stops waiting for still loading, seeking or encoding, and stops
+the remaining image-save loop. A browser encode or image write already submitted
+may finish locally; it cannot queue observations from a cancelled transfer or change
+the controls of a newer transfer. Saved stills keep the existing browser cleanup
+and cross-tab retention rules. Background analysis, backup and LAN recording keep
+their own explicit controls.
+
+Matching includes the exact numeric sample time. Two nearby frames can have the
+same rounded display time, such as **Clip +0.0s**, without being the same
+observation. Older reviews without an exact time remain readable but cannot
+transfer their decisions to a result that supplies one. A conflict leaves the
+existing queue intact; export and inspect the older review separately.
+
+In an Events review, **Open in Recognition** opens **Open saved results** and
+focuses the next source-review step. The request shows the camera, clip time and
+recording/model fingerprints. Open the matching results file, then choose its
+original recording; the app never finds or analyzes files automatically. Other
+loaded results remain available until you explicitly replace them. When both
+files already match, the requested sampled frame opens with the original
+detections selected. **Close source request** clears this guidance while keeping
+the loaded review. Ordinary workspace navigation preserves your subsequent sample
+and task choices.
+If a matching results-file read was pending when you left or hid Recognition,
+the opening is cancelled rather than applied on return. The prior review and
+pending source request stay available. Choose the matching file again to advance
+the request and focus its next step.
+
+OEM-backup review and LAN-segment review, Event handoff and timing downloads each
+allow one review transfer per panel, with a two-minute deadline. Use **Cancel
+backup opening** or **Cancel review transfer** to release the controls and retain
+the current review. A cancelled or timed-out LAN handoff adds nothing to Events.
+While connected, the active recorder's or backup's Stop control remains available
+during these transfers. Cancelling a transfer does not stop background recording
+or copying. See [LAN recording](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/LAN-recording) and [OEM backup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup).
 
 ## Zones from camera images
 
@@ -176,18 +238,19 @@ stream.
   eight characters of its SHA-256), as well as status, kind and search text.
   Sort by newest added, highest score or clip time.
 - **Bulk dismissal.** **Dismiss N shown awaiting review** applies to the current
-  filters only, after a confirmation. Undo lasts until the page closes and keeps
-  any decision you made afterwards.
+  filters only, after a confirmation, and keeps each saved review note. Unsaved
+  note drafts stay in this tab. Undo lasts until the page closes and keeps any
+  decision or note edit you made afterwards.
 - **CSV export.** **Export shown as CSV** downloads the shown rows with status,
   source, clip time, scores, hashes and notes. Cells that a spreadsheet would
   treat as formulas are neutralized.
 - **Stills.** Sending observations from a matched recording, or with
   **Send to Events** on a completed LAN segment, keeps one small JPEG still
   (160 px wide) per observation in this browser's IndexedDB. Stills are drawn
-  from the verified local recording, are never uploaded, and are removed when
-  their observations leave the queue; they stay while **Undo clear** can restore
-  them. A still is a visual reminder, not evidence: open the recording in
-  Recognition to verify.
+  from the verified local recording and are never uploaded. Cleanup preserves
+  references in the queue, **Undo clear**, note drafts, open reviews and retained
+  conflict copies. A still is a visual reminder: open the recording in Recognition
+  to verify it.
 - **LAN segments.** Each completed segment shows its observation count when the
   service reports it. **Only segments with observations** narrows the list,
   and a badge counts completed segments you have not reviewed or sent yet in this
@@ -203,11 +266,26 @@ it refuses overflow or conflicting evidence. Clearing again explicitly replaces
 the previous undo copy; the dialog offers its export first. Import a review export
 to restore decisions after a reload. Review file imports are bounded to 8 MiB.
 
+Automatic thumbnail cleanup waits while another tab running this version has the
+workspace open, including hidden tabs. It also skips cleanup when shared browser
+locking is unavailable or saved review references cannot be read. Images may
+therefore remain longer than their visible queue entries. Tabs opened before this
+update do not participate in the protection; export or preserve their unfinished
+work before reloading them. Browser review exports contain metadata and notes,
+not these local images.
+
 Sample reset keeps imported observations and all reviewed samples. Save failures
 produce a persistent banner with export actions. Success toasts say “updated”
 rather than claiming durable storage. Workspace URLs support bookmarks and browser
 Back/Forward; recognition metadata and footage are not encoded in URLs.
 
+If another tab saves while reviews or browser rules have unsaved edits, both
+versions remain available in a save-conflict panel and ordinary saves pause.
+Download both versions before making the explicit choice. The app preserves up
+to ten displaced conflict copies per workspace, with separate download and removal
+controls. Follow [save-conflict recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Review-and-events#resolve-a-browser-save-conflict)
+before closing or clearing browser storage.
+
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/recording-recognition.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/recording-recognition.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
