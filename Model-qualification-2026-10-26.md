@@ -14,10 +14,10 @@ that it recognizes the owner's target scenes well enough. [S1–S4]
 The downloaded 35,858,002-byte model matched the upstream Git LFS SHA-256. Its
 279-node, opset-11 graph loaded in OpenCV. Three offline probes (black, gray,
 seeded noise) produced finite float32 `[1,8400,85]` outputs and passed decoding.
-See [machine-readable evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/model-qualification/yolox-s-synthetic-20261026.json).
+See [machine-readable evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/model-qualification/yolox-s-synthetic-20261026.json).
 The same pinned trained model also completed the recording CLI on a temporary,
 generated 10-frame MJPG clip (two analyzed frames, zero observations), with
-[a separate explicitly synthetic receipt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/model-qualification/yolox-s-recording-smoke-20261026.json).
+[a separate explicitly synthetic receipt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/model-qualification/yolox-s-recording-smoke-20261026.json).
 No scene accuracy, camera compatibility or real-time performance was measured.
 No trained weights, recordings, credentials or private observations are committed.
 
@@ -69,7 +69,7 @@ spending integration effort. It is not a raw YOLOv8 tensor substitute. [S14,S15,
 The COCO targets include person, vehicles, common animals and everyday objects.
 They do **not** include a generic “out of place” category, authorization, intent,
 most industrial equipment, or identity. The exact 80-class order for the pinned
-YOLOX model is [coco80.json](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/labels/coco80.json), transcribed from its demo.
+YOLOX model is [coco80.json](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/labels/coco80.json), transcribed from its demo.
 A detected `person` is not a named person. Existing class/zone/dwell rules and
 human review retain their meaning and limitations.
 
@@ -264,4 +264,4 @@ S19. [opencv-python build/package documentation](https://github.com/opencv/openc
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/model-qualification-20261026.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/model-qualification-20261026.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
