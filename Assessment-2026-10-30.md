@@ -48,4 +48,4 @@ camera tests cannot replace that acceptance.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/project-assessment-2026-10-30.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/project-assessment-2026-10-30.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
