@@ -8,6 +8,23 @@
 
 *No real camera image or successful detection is implied.*
 
+Draw with the primary pointer and left mouse button, or use the numeric fields.
+Escape, a cancelled touch or lost pointer capture abandons only the tentative
+draw; it keeps the current rectangle and other rule edits. Right-button drags and
+secondary touches do not change the zone.
+
+Each saved still belongs to its selected plan. The planning grid and a loading
+message appear while that plan's image opens, so another plan's pixels are never
+shown underneath its rule. A submitted image save finishes for the named plan
+even if you switch plans; any newer image offer stays available for its own
+explicit **Use for Plan …** action. A refused or unconfirmed removal keeps the
+current image displayed and reports the storage error. Image reads, saves and
+removals share a five-second budget per operation, so a stalled browser database
+releases the controls for an explicit retry. A timeout cannot undo a write or
+removal that the browser already committed; check the still after storage
+recovers. Other tabs' database version changes close this page's cached image
+connection so they can finish.
+
 ## Make one useful zone
 
 1. Capture a still deliberately from Monitor, choose a matched Recognition frame,
@@ -34,4 +51,4 @@ the facility plan, and preserve the source-view context with your test evidence.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/zones.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/zones.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
