@@ -17,7 +17,7 @@ An accessible camera is not evidence of permission to reuse it.
 1. Find the provider's official webcam page and read its terms. Obtain its
    documented direct JPEG or MJPEG endpoint. A normal webpage, YouTube player,
    iframe, HLS `.m3u8` playlist or login page will not work through this adapter.
-2. Use [the configuration example](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/public-webcams.example.json) as the
+2. Use [the configuration example](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/public-webcams.example.json) as the
    shape. Its `.invalid` hostname is deliberately rejected until replaced; it
    never points at an actual camera. Merge the entry into the `sources` array
    in your existing `local-feeds.json`, preserving existing DVR entries.
@@ -101,4 +101,4 @@ recognition accuracy, person tracking or 100-camera capacity.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/public-webcams.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/public-webcams.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
