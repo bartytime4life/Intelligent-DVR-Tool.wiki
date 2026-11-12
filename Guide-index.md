@@ -1,5 +1,7 @@
 # Your guide to Intelligent DVR
 
+[Use an existing OEM DVR: local backup and guided LAN setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup).
+
 [Home](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Home) · [Visual handbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook) · [First session](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Getting-started) · [Troubleshooting](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Troubleshooting) · [Product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status)
 
 ![Conceptual overview of the camera, local recording, human-review computer and facility plan.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/overview.jpg)
@@ -8,11 +10,18 @@
 
 ## Pick the outcome
 
+In the app, Monitor's **What’s next?** guide opens **Watch cameras**, **Analyze
+saved video**, **Keep DVR copies** and **Plan coverage**. **Find a task**
+(**Ctrl+K** / **Cmd+K**) opens the complete task list. Choosing a route starts
+no camera, recording, backup or analysis. [Task map and keyboard controls](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook#find-the-next-task).
+
 | I want to… | Start here | Continue with |
 | --- | --- | --- |
 | Understand the whole tool | [Visual operator handbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook) | [First session](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Getting-started), [screenshots](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) |
 | Install or update a Mac | [Mac Install / Check / Start](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Mac-setup) | [Local analysis setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service), [troubleshooting](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Troubleshooting) |
 | Install or test a PC | [PC kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PC-testing) | [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup), [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup), [field runbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Field-acceptance) |
+| Keep copies from an existing DVR | [OEM backup setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup) | [First session](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Getting-started#try-the-workflows), [acceptance procedure](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-field-acceptance) |
+| Verify one completed OEM recording | [OEM acceptance procedure](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-field-acceptance) | [Backup setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup), [GPU execution](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU) |
 | Connect one source | [Webcam and local DVR](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources) | [Approved public webcams](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Public-webcams) |
 | See people and objects live | [Live AI and tracking](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking) | [Optional GPU setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU), [Review and Events](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Review-and-events), [zones](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Zones) |
 | Measure tracking accuracy | [Offline tracking evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Tracking-evaluation) | [Detection evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-evaluation), [field acceptance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Field-acceptance) |
@@ -24,7 +33,7 @@
 | Define image rules | [Zones on a still](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Zones) | [Recognition details](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recognition-details) |
 | Plan buildings and cameras | [Facility builder](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning) | [Maps/shapes](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Maps-and-shapes), [saved facilities](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Saved-facilities) |
 | Inspect image science | [Diagnostics](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Image-diagnostics) | [Ground-plane calibration](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Planar-calibration) |
-| Plan hardware and limits | [System control scopes](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls) | [Hardware](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Hardware-guide), [GPUs](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/GPU-planning), [100-camera preparation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan) |
+| Plan hardware and limits | [Basic and advanced System controls](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook#10-plan-resources) | [Control scopes](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls), [hardware](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Hardware-guide), [GPUs](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/GPU-planning), [100-camera preparation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan) |
 | Validate an operating claim | [Product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status) | [Field acceptance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Field-acceptance), [evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-evaluation), [evidence checklist](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-qualification) |
 
 ## Set up a facility
@@ -42,7 +51,7 @@ The [novice-study kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wi
 | Data and implementation | [Architecture](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Architecture-and-data), [edge CLI](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Edge-CLI), [third-party notices](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Third-party-notices), [security](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Security-boundary) |
 | Evaluation | [Offline evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-evaluation), [qualification checklist](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-qualification), [dated model qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Model-qualification-2026-10-26), [coverage](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recording-coverage) |
 | Capacity and rollout | [Pilot scope](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Pilot-scope), [100-camera preparation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan), [roadmap](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Roadmap), [field acceptance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Field-acceptance) |
-| Evidence | [Verification index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation), [product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status), [current image provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance), [older image provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PR61-visual-provenance) |
+| Evidence | [Verification index](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation), [product status](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Product-status), [November 11 image provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-experience-visual-provenance), [November 1 image provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance), [earlier image provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PR61-visual-provenance) |
 
 ## Historical decisions and reviews
 
@@ -56,8 +65,11 @@ These keep their original dates, claims and evidence: [October 29 experience rev
 - **Planning estimate:** geometry or arithmetic that still needs physical measurements.
 - **Field evidence:** a separately recorded source, environment, workload and result; green CI is not a substitute.
 
-The published [GitHub Wiki](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki) is generated from these canonical guides. [Wiki publication instructions](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Wiki-publication) explain its separate Git history and bundled image assets.
+The [GitHub Wiki](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki) has
+its own published history. Its source pages are generated from these canonical
+guides; updating them does not itself publish the Wiki. [Wiki publication
+instructions](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Wiki-publication) explain the separate Git history and bundled image assets.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/README.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
