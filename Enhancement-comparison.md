@@ -59,9 +59,13 @@ publishing a baseline-only success. Service/evaluator require the current
 implementation hash. The browser can inspect older declared implementations of
 the known profile; it validates bindings, not unsigned declarations' truth.
 
-The service retains its five-minute wall deadline, 4 GiB process-memory bound,
-6,000 decoded frames, stride 5, two CPU threads and 32 MiB review bound. CLI
-resource/frame controls still apply. Both detection inventories share the
+The service retains its five-minute wall deadline, 6,000 decoded frames, stride
+5 and 32 MiB review bound. CPU inference requests two OpenCV threads; its worker
+uses a 4 GiB virtual-address limit on Linux and a 4 GiB process-commit limit on
+Windows, with no memory cap on macOS. Eligible CUDA jobs use their
+[separate memory policy](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU#resource-policy-and-limits); a service GPU
+preference is not proof of execution. CLI resource/frame controls still apply.
+Both detection inventories share the
 100,000-detection trace limit and at most 10,000 sampled frames. Failures stop
 publication; frame/event limits still mark coverage partial. No extra storage
 quota or concurrency is introduced. Extra inference cost may require shorter
@@ -142,4 +146,4 @@ sustained recording and 100-camera acceptance remain separate checks.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/enhancement-comparison.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/enhancement-comparison.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
