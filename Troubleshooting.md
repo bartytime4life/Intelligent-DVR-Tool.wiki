@@ -15,6 +15,9 @@ Linux/Windows launcher. Check does not contact a configured camera.
 | Python dependencies missing or wrong version | Rerun the platform installer in this checkout; retain an incompatible environment and use a fresh folder if advised. |
 | Model or catalog verification fails | Check the selected pinned files, SHA-256, relative paths, labels and compatible rules. Preserve the existing analysis folder while repairing it. |
 | A camera preview is blank | Confirm the intended source, permission, device availability and receiving status. For DVR, verify the private host, port, credentials and RTSP path. |
+| No DVR channels configured | In Monitor's DVR chooser, choose **Add camera or DVR source**. Explicitly connect to this computer if needed, then use the guided source form. Save it, return to Monitor and load/connect the channel deliberately. Cancelling a leave warning keeps your chooser and unsent observations. |
+| Guided camera setup asks for the DVR Companion launcher | Start the Linux/Windows **DVR Companion** after normal installation; copy-only mode needs no model. An analysis-enabled PC launch also supplies the required library connection. Plain preview-only Start cannot complete this form. Preserve settings, restart appropriately and reconnect, or use the [manual source-file alternative](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources#manual-configuration-alternative). |
+| Live AI session expired after restarting the app | In Monitor's Live AI settings, choose **Check again**, then explicitly **Start AI**. Rechecking preserves unsent observations and does not start inference. A network preview ended by the restart needs its own reconnect. |
 | Public webcam fails | Confirm the provider-permitted direct HTTPS JPEG/MJPEG source and availability; HTML players/HLS are not bundled formats. |
 | Recording cannot open or decode | Keep the original. Verify supported container/codec and a complete copy; analyze a separately converted copy when necessary. |
 | Partial or unverified result | Read the coverage status and frame/time limits. Partial/unknown coverage is not complete coverage. |
@@ -25,6 +28,13 @@ Linux/Windows launcher. Check does not contact a configured camera.
 | Facility is blank or WebGL fails | A fresh plan is intentionally empty. Check browser WebGL support, then add a building or explicitly open an example. |
 | A map request fails | Check the selected provider or use numeric coordinates/offline OSM import. Provider choice, search and tile loading are explicit actions. |
 | Browser save fails or another tab changed the plan | Preserve exports and resolve the visible conflict/error before editing further. Do not reset storage to force a save. |
+| Reviews or rules show a save conflict | Download this tab's version and the other version, then explicitly choose which to use. Later edits remain in memory while saving is paused. [Conflict recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Review-and-events#resolve-a-browser-save-conflict) |
+| All ten saved conflict copies are occupied | Open **Saved conflict copies**, download and inspect an older copy, then choose **Remove this copy** before retrying. No older copy is removed automatically. |
+| Browser cannot coordinate workspace saves | Preserve review/rule exports before closing. The app keeps changes in memory when shared browser save locking is unavailable. |
+| Train warns before leaving | Cancel to keep unfinished recordings, checks or consent input. If a decision finished but a browser save failed, download the measurement and inspect the save messages before leaving. [Training saves and exit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training#leave-or-restart-a-session) |
+| A backup or LAN review transfer stalls | Use **Cancel backup opening** or **Cancel review transfer**. These operations also have a two-minute deadline and preserve the current review. Stop the connected recorder or backup separately if needed. |
+| A local job's completed result opening stalls | Use **Cancel result opening**, then **Open results again** when ready. The opening has its own two-minute deadline. Reconnect if contact was lost; do not start another analysis just to retrieve the existing result. |
+| Opening was cancelled or a newer review stays open | Leaving Recognition or hiding the page cancels pending file reads/downloads. A newer file choice or source match also supersedes older result openings, even when the newer file is rejected. The loaded review remains available; explicitly reopen the intended result or choose its file again. Background jobs have separate Stop/Cancel controls. |
 
 ## Before reinstalling or moving folders
 
@@ -42,4 +52,4 @@ recognition quality still require the separate [field runbook](https://github.co
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/troubleshooting.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/troubleshooting.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
