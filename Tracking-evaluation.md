@@ -12,7 +12,7 @@ and never qualify physical cameras, identity or installation capacity automatica
 
 Use the installed DVR Python environment (Python 3.11+ with NumPy). The application
 already supplies NumPy; the evaluator adds no native dependency or model download.
-The optional [pinned runtime](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/requirements-qualification.txt) provides the
+The optional [pinned runtime](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/requirements-qualification.txt) provides the
 project's reproducible Linux/Windows dependency environment. Run from the repository
 root, choosing new output paths:
 
@@ -168,7 +168,7 @@ report the split policy; sequential evaluation does not qualify camera capacity.
 The MIT-licensed [TrackEval reference](https://github.com/JonathonLuiten/TrackEval/tree/12c8791b303e0a0b50f753af204249e622d0281a)
 supplies CLEAR, Identity and HOTA, including HOTA's association-aware matching.
 The source subset, upstream hashes, license and explicit compatibility changes
-are preserved [beside the vendored code](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/_vendor/trackeval/README.md).
+are preserved [beside the vendored code](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/_vendor/trackeval/README.md).
 No tracking metric is approximated by detector precision/recall.
 
 The compatibility adapter reuses the application's Hungarian solver. Exhaustive
@@ -188,4 +188,4 @@ independently labeled representative recordings and human confirmation.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/tracking-evaluation.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/tracking-evaluation.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
