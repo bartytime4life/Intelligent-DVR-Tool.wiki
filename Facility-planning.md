@@ -30,12 +30,19 @@ saves reopen the last active site. See [saved facilities and backups](https://gi
 
 Use **Current task** at the top or the seven detailed steps in the left rail. Press **1–7** outside inputs for quick task navigation, **?** for Help, and **Focus map / Show panels** when you need more space. Save or discard any in-progress edit before changing tasks. [Keyboard and measurement details](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Image-diagnostics).
 
+On narrow and intermediate windows, the property inspector sits below the full-width
+map. Map-layer buttons wrap when needed and remain available by keyboard.
+
 1. Set the facility name and geographic origin. Coordinates are longitude then
    latitude; local geometry is meters east/north of that origin.
-   **Use my location** requests one browser position after a click. It fills a
-   suggestion, reports accuracy and requires Save site to commit. Denied,
-   unavailable and timed-out requests retain manual coordinate entry. Cancel
-   ignores late results. No location request starts on page load or continuously.
+   A new facility starts in central Kansas. **Use my location** asks the browser
+   for high accuracy for up to 20 seconds. A fresh reading with a reported
+   radius of 100 m or less previews a pin. Check it against the roof and choose
+   **Save site**. Coarse results leave the coordinates and pin alone. If the
+   device cannot provide a close fix, search the address, pick the roof on the
+   map, enter coordinates, or explicitly keep the entered coordinates. Editing
+   coordinates, choosing a different location, leaving the form or cancelling
+   stops the request. Device accuracy depends on the location provider.
    Submitted address/place search is another route: choose a provider, submit,
    select a suggestion, review coordinates and Save site. Nothing is sent while
    typing. Changing the origin relocates all existing local geometry geographically.
@@ -190,16 +197,23 @@ recognition-quality claim.
   the view. Lens presets (2.8–12 mm) fill a **typical** horizontal view only;
   vertical view is unchanged, and a datasheet value always wins.
 - **Coverage metrics.** The Coverage step grid-samples each enabled outdoor
-  zone (at most 20,000 cells, minimum 0.25 m) and the handoff route (about every
+  zone (at most 20,000 cells, target spacing at least 0.25 m) and the handoff route (about every
   0.5 m, at most 20,000 samples) against the same cached fans the map draws,
   with a camera bounding-box prefilter and no polygon-union library. It reports
   coverage (≥1 camera) and overlap (≥2 cameras), includes any unsaved camera
   preview, and can overlay one zone's uncovered cells as merged row rectangles.
+  The grid fits the zone's bounding box, so narrow zones still receive an
+  interior row or column; actual cells can be smaller than the target spacing.
+  An irregular zone with no interior sample centers shows **Not estimated**,
+  rather than 0% coverage or a claim that no blind areas exist. The overlay uses
+  the actual rectangular cell dimensions. These are sampled estimates, not an
+  exact area union or calibrated visibility.
   Indoor and level zones show "not estimated" because coverage is ground-plane only.
 - **Direct manipulation.** Dragging the selected camera (mouse or touch) or its
   round heading handle previews the move live on the map; release, Alt+Arrow and
   `[` / `]` change only the unsaved draft. Save camera commits, Discard preview
-  restores it and Undo covers the commit. Escape cancels a drag.
+  restores it and Undo covers the commit. Escape or switching focus away from
+  the browser window cancels a drag and restores map panning.
 - **Installer sheet.** Download installer sheet writes a printable, offline HTML
   page of the saved plan with the same restrictive CSP as the recognition report:
   an inline SVG plan (buildings, outdoor zones, route, estimated fans and camera
@@ -223,10 +237,15 @@ editable local state, not an authoritative audit trail. They have no multi-user
 authentication, encrypted-at-rest database, server retention or signed provenance.
 Do not put camera credentials or recordings in a facility JSON file.
 
+Facility saves use a shared browser lock and report pending saves. If another tab
+changes a collection, download both versions and choose one in **Facilities save
+conflict**. The replaced version is preserved first; failed backups block the
+choice. See [storage and recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Saved-facilities#storage-and-recovery).
+
 The default map uses only local geometry and a 20-meter grid. The **Map layer**
 switch on the map (available in every task) adds a real map under the plan so a
 site can be traced instead of drawn from memory; see [Real map layer](#real-map-layer).
-Nothing is requested until the user chooses Streets or Aerial (or **Find my site
+Nothing is requested until the user chooses Streets, Aerial or Satellite (or **Find my site
 on the map**), and the choice is then remembered in this browser only. There is
 no tile-prefetch, bulk-download or offline-download feature. See the
 [OSMF tile policy](https://operations.osmfoundation.org/policies/tiles/).
@@ -241,7 +260,7 @@ mocked up with little effort. The flow is:
 
 1. On a blank facility, **Find my site on the map** turns on Aerial (Streets
    outside the contiguous U.S.) and focuses the address search.
-2. Choosing an address, **Use my location** or **Pick site on map** moves the map
+2. Choosing an address, receiving a precise device fix or clicking a map pin moves the map
    to that place and shows a pin. Nothing is saved until **Save site**.
 3. After **Save site**, the "Next: outline your buildings" card offers:
    - **Find mapped buildings** — one click opens the OpenStreetMap draft panel and
@@ -267,6 +286,13 @@ timeout and the user can pick another service, open an offline extract or trace.
 | Grid (default) | None | Local 20 m grid only. |
 | Streets | `tile.openstreetmap.org` tiles for the area being viewed; ODbL data, OSMF tile policy | Worldwide. Building outlines appear only where volunteers have mapped them. Light interactive use only; no SLA. |
 | Aerial | USGS The National Map `USGSImageryOnly` cached tiles (`basemap.nationalmap.gov`, zoom ≤ 16, about 2 m per pixel) plus one 800 m × 800 m NAIP site photo at about 0.6 m per pixel from `imagery.nationalmap.gov` `exportImage` | Contiguous United States only; outside it the photo is not requested and the map offers Streets. Public-domain USGS/USDA imagery. The photo is rendered on request (6–45 s observed on 2026-11-01); a 60 s timeout, 6 MB limit and Retry apply. Capture dates vary by state and are not shown. |
+| Satellite | 2016 Sentinel-2 cloudless imagery from EOX. At zoom 16 and closer, 512-pixel USGS/USDA NAIP tiles follow the view across the contiguous U.S. | Satellite imagery provides regional context at about 10 m/pixel. The roof layer is aircraft photography, typically 0.6 m/pixel, with varying capture dates. Beyond native resolution, zooming enlarges the same pixels. |
+
+Select **Satellite** in the map toolbar, switch to **2D** and zoom in to inspect roofs. Panning requests imagery for the new view. Building and camera edits remain local. Providers receive the tile area. [EOX public endpoint terms](https://cloudless.eox.at/documentation/faq) · [USGS imagery service](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer).
+
+![Kansas State Capitol roof and paths visible in the Facility editor with Satellite selected, 2D view and USGS/USDA aerial detail.](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/df6377f032b91f9bae49c7786af501bc72ce068e/docs/media/facility-capitol-roof-detail.webp)
+
+This example shows the Kansas State Capitol at public coordinates entered by hand. The built editor received real Sentinel-2 and USGS imagery in Chromium. The location tests used controlled browser readings.
 
 Requests are made by the browser, so the provider sees the viewer's IP address and
 the area being viewed. For Streets, the request also includes the app origin
@@ -357,4 +383,4 @@ proposals. Address search is implemented, with external availability unqualified
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/facility-builder.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/facility-builder.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
