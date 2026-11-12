@@ -75,7 +75,7 @@ from a remembered filename or promote an earlier test count to current evidence.
 
 ## 3. Agree the qualification workload
 
-Copy [qualification-plan.example.json](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/qualification-plan.example.json)
+Copy [qualification-plan.example.json](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/qualification-plan.example.json)
 to a local planning file. Its nulls and false declarations are intentional:
 codec, resolution/source FPS, analytics cadence, delay/drop limits, recording,
 retention, test duration, host/worker budget, model classes and quality thresholds
@@ -116,4 +116,4 @@ representative accuracy, GPU performance or 100-camera operating capacity.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/offline-qualification.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/offline-qualification.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
