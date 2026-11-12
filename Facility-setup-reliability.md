@@ -8,7 +8,7 @@
 
 Updated October 28, 2026. This increment advances issue #6 with pointer location,
 custom areas, v2 courtyard/base geometry and an opt-in native local-service route.
-The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/facility-2026-10-28/README.md) separates
+The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/facility-2026-10-28/README.md) separates
 checks from field acceptance. **Issue #6 stays open:** arbitrary overlapping parts,
 live providers, installed regional services, real GPS/site accuracy and the novice
 comparison remain unqualified.
@@ -44,12 +44,17 @@ The pointer controls need a ready map. External tiles remain off by default.
 
 ## Geometry contract
 
-New exports use `intelligent-dvr.facility.v2`. Ordinary v1 plans migrate in memory
-without changing local geometry. The existing browser storage key is retained.
-V2 adds optional `holes` (at most 20 and 1,000 total vertices per building), `base`
+The October 28 geometry extension introduced `intelligent-dvr.facility.v2`.
+Current exports use `intelligent-dvr.facility.v6`; supported v1–v5 plans migrate
+in memory to the current contract without discarding their geometry. Named
+[facility collections](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Saved-facilities) use `dvr.facilities.v1` and preserve
+the legacy `dvr.facility.v1` save during migration. Later versions add floors/openings, doorways,
+windows and stair placement; see the [current facility guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning).
+V2 introduced optional `holes` (at most 20 and 1,000 total vertices per building), `base`
 (elevation above ground, default zero) and `part` (independent building-part flag).
 `height` is the roof's elevation above ground; occupied volume is base to height.
-Older code rejects v2 instead of silently discarding its courtyards/bases. Export
+Code predating v2 rejects its courtyards/bases rather than silently discarding them;
+older versions likewise cannot represent newer v6 fields. Export
 before rollback; there is no automatic downgrade or destructive storage migration.
 
 Complete ways and multipolygon outer/inner members can stitch reversed segments.
@@ -130,10 +135,10 @@ site requires. The 80%/three-minute novice targets remain untested.
 The October 28 audit also checked the merged-main runs at
 `82c862c68735720b8840461fc624e8dbe148a53a`: **116 passed on Linux; 113 passed and
 3 skipped on Windows**, plus **6 separate Chromium scenarios**. The
-[main-baseline record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/facility-2026-10-27/README.md) contains exact
+[main-baseline record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/facility-2026-10-27/README.md) contains exact
 run/job URLs, timestamped excerpts and distinct scripted effort observations.
 Earlier timings above remain attributed to their original run.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/facility-setup-reliability.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/facility-setup-reliability.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
