@@ -35,15 +35,42 @@ result. Camera names may be hidden until permission is granted.
 
 ## Local DVR or IP camera
 
+For guided source entry after the normal PC installation, use
+**Start-DVR-Companion-Linux.sh** or **Start-DVR-Companion-Windows.cmd**. Copy-only
+companion mode needs no recognition model. An analysis-enabled PC launch also
+provides the required backup connection and source-setup APIs. A plain
+preview-only Start can list and connect configured sources, but cannot complete
+the guided form's backup connection; restart with the companion, or use the
+manual configuration alternative below. See [companion setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup#quick-setup).
+
+In Monitor's DVR source chooser, **Add camera or DVR source** opens the existing
+guided form in Recognition. If needed, explicitly **Connect to this computer**
+to check availability, then enter and save the authorized source details. This
+handoff preserves unfinished fields and does not save a source, connect a camera,
+or start recording or analysis. Return to Monitor to connect the saved source
+when ready.
+
+The handoff opens **Connect an IP camera or LAN DVR** and focuses the explicit
+connection button first, or the source form if already connected. That request
+remains pending while availability loads. If unsent live observations trigger a
+leave warning, cancelling it keeps Monitor's chooser and observations intact.
+Accepting departure follows the normal Monitor cleanup. Check source details
+before pressing **Save camera source**; saving and connecting remain separate.
+
 This first connection path supports **RTSP over TCP**, with a fixed private IPv4
 address. It does not scan the LAN or implement ONVIF discovery, DVR vendor APIs,
 cloud-camera accounts, public endpoints, hostnames, IPv6, RTSPS or UDP transport.
 Consult the DVR’s own setup page/manual for the RTSP channel path. Prefer a
 read-only viewer account and a low-bandwidth substream at or below 1080p.
 
+### Manual configuration alternative
+
+Use these steps when preparing the source file directly rather than using the
+guided companion or analysis-enabled Linux/Windows form:
+
 1. Install the repository’s Linux or Windows local edge environment; see
    [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) or [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup).
-2. Copy [the example](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/local-feeds.example.json) to `local-feeds.json` in
+2. Copy [the example](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/local-feeds.example.json) to `local-feeds.json` in
    the repository root. This local filename is ignored by Git. Replace the example
    address/path with your DVR’s exact settings. Add one entry per channel.
 3. Restrict the file to your OS account (`chmod 600 local-feeds.json` on Linux).
@@ -69,10 +96,10 @@ Windows PowerShell:
 Direct command after building (`npm run build`), using the installed edge Python:
 
 ```bash
-python -m edge.local_service --feeds-config local-feeds.json --port 4173
+python -m edge.local_service --feeds-config local-feeds.json --port 4298
 ```
 
-Open `http://127.0.0.1:4173/` directly. Add `--recordings /your/folder --config
+Open `http://127.0.0.1:4298/` directly. Add `--recordings /your/folder --config
 /your/analysis.json` to enable recording analysis in the same app. Launchers also
 accept both modes/configurations together. The hosted Site can use browser
 webcams but cannot bridge LAN DVR channels through this local service.
@@ -111,7 +138,7 @@ preview.” Browser-visible tile count is separate from connection count.
 
 ## Evidence and boundaries
 
-The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/local-feeds-2026-10-29/README.md) separates
+The [qualification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/local-feeds-2026-10-29/README.md) separates
 synthetic transport/browser checks from physical-device acceptance. Tests use
 Chromium’s generated webcam and a bounded local RTSP/JPEG fixture with an auth
 challenge, actual TCP relay, OpenCV decoding and browser JPEG delivery. The
@@ -140,4 +167,4 @@ are not uploaded. No provider is enabled by default.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/local-camera-feeds.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/local-camera-feeds.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
