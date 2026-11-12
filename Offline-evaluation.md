@@ -42,7 +42,7 @@ python3 -m edge.evaluate \
   --manifest tests/fixtures/evaluation/manifest.json \
   --reviews tests/fixtures/evaluation/reviews.json \
   --output /tmp/dvr-synthetic-evaluation.json
-python3 -m unittest discover -s tests -p 'test_*.py'
+python3 -m unittest discover -s tests -p 'test_evaluation.py'
 ```
 
 Use a new output filename each time. Evaluation reports use
@@ -244,4 +244,4 @@ with existing report readers; it no longer describes the product target.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/offline-evaluation.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/offline-evaluation.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
