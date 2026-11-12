@@ -62,4 +62,4 @@ It uses synthetic provider responses, not installed Photon/Overpass or live data
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/facility-local-delivery.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/facility-local-delivery.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
