@@ -7,14 +7,14 @@
 **Quick path:** Prepare a compatible model/catalog → start the local service → Connect local analysis → select a recording, model and rules → Analyze recording.
 
 Recognition can select a recording from an explicitly configured folder, start
-CPU analysis, show frame progress, cancel and open the verified result in the same
+local analysis, show frame progress, cancel and open the verified result in the same
 application. The service calls the existing `edge.analyze` implementation and the
 browser reuses `parseRecognition` and `matchRecording`. PR #25's retained sessions,
 review decisions, queue limits, export and Undo remain in place.
 
 ## Start the local application
 
-Install the existing [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) or [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup) local
+Install the existing [Mac](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Mac-setup), [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup) or [Windows](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Windows-setup) local
 requirements. Obtain and verify your own supported model as described in
 [model qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Model-qualification-2026-10-26). No weights are downloaded
 by the service. The example catalog is `edge/local-analysis.example.json`: place
@@ -52,6 +52,13 @@ serves the interface only; incomplete or invalid setup is reported as an error.
 The [update guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Mac-setup#preserve-data-when-updating) covers private data,
 temporary results and browser exports separately.
 
+The Linux/Windows companion launcher is also the model-free path to guided DVR
+source setup. An analysis-enabled PC launch provides it too. Plain preview-only
+Start does not provide the library connection used by that form. For direct
+service invocation, guided entry additionally needs matching `--feeds-config`
+and `--camera-setup-config` paths; analysis configuration already supplies the
+library session. See [source setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources#local-dvr-or-ip-camera).
+
 `--allow-training` (Linux `--allow-training`, Windows `-AllowTraining`) lets
 [guided training](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training) save tuned rule sets in `trained/` beside the
 catalog. Saved sets load at startup and appear with the configured ones; files are
@@ -64,7 +71,7 @@ with the edge dependencies installed, is:
 python -m edge.local_service --recordings /absolute/path/to/approved-recordings --config edge/local-analysis.example.json
 ```
 
-Open `http://127.0.0.1:4173/#recognition`. Use the exact address printed by the
+Open `http://127.0.0.1:4298/#recognition`. Use the exact address printed by the
 service. It intentionally does not accept alternate hosts, remote access or
 hosted-site calls. Starting the service does **not** start inference. In Recognition:
 
@@ -72,9 +79,11 @@ hosted-site calls. Starting the service does **not** start inference. In Recogni
 2. Press **Analyze recording**. Read the preparation/analysis/verification phase,
    sampled-frame count and decoded-frame budget; these are not a guessed percent
    of the entire recording. Cancel whenever processing is active.
-3. Successful results open automatically after bundle validation and SHA-256
-   matching of the service's frozen recording snapshot. Review paused sample
-   boxes, classes and scores; send observations to Events for a human decision.
+3. Successful results open after bundle validation and SHA-256 matching of the
+   service's frozen recording snapshot, while Recognition is visible and no newer
+   review request superseded this job. A different loaded review stays open until
+   you choose **Open results**. Review paused sample boxes, classes and scores;
+   send observations to Events for a human decision.
 
 Source playback requires a browser-supported codec. If decoding succeeds in
 OpenCV but the browser cannot play the file, Recognition explains that limitation;
@@ -96,7 +105,8 @@ labeled unverified instead of being retroactively validated.
 | Catalog | First 1,000 directory entries considered; at most 200 supported recordings listed; refresh explicitly after changing files |
 | Inputs | Nonempty MP4/MOV, WebM/MKV or AVI container header; 512 MiB recording/model; 64 KiB labels/rules; models hash checked before execution |
 | Jobs | One active job, no pending queue, five-minute wall deadline including preparation; cancel wins publication races |
-| CPU | Two OpenCV inference and two FFmpeg decoder threads requested; 6,000 decoded frames; sample every five; 4 GiB Linux virtual-address or Windows process-commit limit (macOS refuses address-space limits, so its worker has **no memory cap**); Linux and macOS file-size cap and a summed CPU-time backstop (1,260 s: four threads for the full wall deadline) |
+| GPU preference | Linux/Windows pinned YOLOX-S; shared one-GPU slot; Linux 128 TiB VA ceiling with sampled 4 GiB parent RSS guard; Windows 4 GiB Job Object; CUDA arena is not a total VRAM quota. [Full policy](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU#resource-policy-and-limits) |
+| CPU fallback | Two OpenCV inference and two FFmpeg decoder threads requested; 6,000 decoded frames; sample every five; 4 GiB Linux virtual-address or Windows process-commit limit (macOS refuses address-space limits, so its worker has **no memory cap**); Linux and macOS file-size cap and a summed CPU-time backstop (1,260 s: four threads for the full wall deadline) |
 | Results | Existing 1,000-observation, 100,000-detection, 32 MiB review contract; browser validates full contract before attaching exact source |
 | HTTP | 2 KiB JSON controls; optional explicit same-computer binary import up to 64 MiB; at most 16 concurrent connections (extra ones are closed), five-second socket timeout, 30-second import loop deadline; chunked output; downloads stream outside service locks |
 | Retention | Default: one private temporary recording/result snapshot until the next explicit job or graceful shutdown. Opt-in Linux storage retains the last job across service restarts; model/config snapshots are removed after processing |
@@ -109,6 +119,15 @@ changed models, process failures, time limits and disk/access errors leave contr
 available for another explicit attempt. A previous loaded review is retained if
 a new job fails validation. A frame-budget stop is marked **PARTIAL**, not complete
 coverage of the recording. A time-limit stop produces no review result.
+
+Opening a completed result has a two-minute deadline and its own **Cancel result
+opening** control. Cancelling that download preserves the loaded review and does
+not cancel a finished or active job. Leaving Recognition or hiding the page also
+cancels review openings; return and choose **Open results** deliberately. A newer
+results-file or source-matching request wins over an older pending download,
+including when the newer file is rejected. Recovery captures that request order
+before fetching the service session, so a delayed reconnect cannot replace a
+newer file choice. See [review continuity](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recognition-details#review-continuity-and-recovery).
 
 A failed job's `error.code` names the cause when the worker or OS reports one.
 The worker writes a bounded `failure.json` with one fixed code, and the service
@@ -212,9 +231,12 @@ current browser review decisions only when observation identities and evidence
 match. Display thresholds do not rewrite rule outcomes. Imports of invalid
 recognition bundles preserve the previous loaded review.
 
-CPU is the service's default and available fallback path; CUDA remains an explicit
-separate CLI backend with its existing no-silent-fallback policy. This service does
-not automatically switch GPU/CPU or claim GPU job qualification. Native decoder
+The service defaults to GPU-first analysis with a visible CPU fallback; use
+`--analysis-backend opencv-cpu` to force CPU. The pinned CUDA path proves
+CUDA-only model execution before accepting GPU results. A startup failure can
+restart once in a fresh CPU worker; a failure during inference stays failed.
+The standalone CLI retains its explicit-backend/no-fallback behavior. See
+[GPU selection and resource policy](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU). Native decoder
 network protocols are restricted to local files. Map-provider choices elsewhere in
 the app remain optional and separate; the analysis service makes no cloud calls.
 
@@ -232,7 +254,7 @@ independently measured recognition quality or sustained 100-camera capacity.
 
 **Status:** Implemented for review, October 29, 2026.
 
-A single Python loopback server serves the built app and manages one isolated CPU
+A single Python loopback server serves the built app and manages one isolated recording
 worker. The worker calls the existing analyzer with a progress callback; no new
 inference engine or competing receipt schema is introduced. Read-only folder
 selection avoids browser footage uploads and ambiguous arbitrary-path execution.
@@ -247,7 +269,7 @@ copies so source verification is meaningful even when originals later change.
 
 ## Verification
 
-See [the dated evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/local-analysis-2026-10-29/README.md).
+See [the dated evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/local-analysis-2026-10-29/README.md).
 The new Chromium suite runs against this actual HTTP service with generated video
 and a synthetic constant-output ONNX model. Transport-fault scenarios are labelled
 separately from real native processing. No private recordings or trained model
@@ -255,4 +277,4 @@ weights are uploaded to CI.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/local-analysis-service.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/local-analysis-service.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
