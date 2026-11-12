@@ -28,6 +28,8 @@
 - [Recognition details](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recognition-details)
 - [Recording coverage](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recording-coverage)
 - [LAN recording](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/LAN-recording)
+- [OEM backup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup)
+- [OEM field acceptance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-field-acceptance)
 - [Review and events](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Review-and-events)
 - [Zones](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Zones)
 
@@ -69,6 +71,7 @@
 - [Evidence and validation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Evidence-and-validation)
 - [Roadmap](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Roadmap)
 - [Visual provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance)
+- [Guided experience visual provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-experience-visual-provenance)
 - [Wiki publication](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Wiki-publication)
 
 ### Dated records
