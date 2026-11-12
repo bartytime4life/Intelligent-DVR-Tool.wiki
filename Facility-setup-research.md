@@ -175,4 +175,4 @@ appeal alone. Refine failures and retest before calling the workflow validated.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/easy-facility-setup.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/easy-facility-setup.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
