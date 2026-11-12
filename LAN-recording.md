@@ -7,7 +7,7 @@
 **Quick path:** Configure one authorized private RTSP channel → connect the recorder → explicitly start → inspect finalized segments → stop and review gaps.
 
 This opt-in pilot records one authorized RTSP channel and feeds finalized segments
-into the existing local CPU analyzer. It reuses the configured-source allowlist,
+into the existing local GPU-first analyzer with visible CPU fallback. It reuses the configured-source allowlist,
 pinned TCP relay, OpenCV decoder, model/rule catalog, Jobs service and Recognition
 review contract. It does not add FFmpeg executables, another inference server,
 ONVIF discovery, camera scanning, vendor cloud access, audio or public-camera capture.
@@ -15,7 +15,23 @@ The source may be a DVR/NVR's documented RTSP channel or a standalone IP camera.
 
 **Qualification:** controlled-source tests are engineering evidence, not physical
 camera acceptance, recognition accuracy, continuous archival recording or a
-100-camera capacity claim. See the [verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/lan-recorder-2026-10-30/README.md).
+100-camera capacity claim. See the [verification record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/lan-recorder-2026-10-30/README.md).
+
+## Guided source setup
+
+The analysis-enabled Linux/Windows launcher offers **Recognition → Use my existing
+DVR → Connect an IP camera or LAN DVR**. Save the documented channel, select it,
+and choose **Use for LAN recording**. This prepares the same stopped one-camera
+recorder; explicitly Start below. Existing file-based setup remains available.
+From Monitor's empty DVR chooser, **Add camera or DVR source** opens that same
+guided form; connecting the local service and saving the source are still
+explicit steps. Choosing the handoff never starts a camera or recording.
+Copy-only DVR Companion mode can save source details without a model; the LAN
+recorder itself still needs analysis configuration. Plain preview-only Start
+lacks the form's library connection; use the companion/analysis launch or the
+manual configuration below.
+For full-byte copies from OEM recording/export folders, use the separate
+[OEM backup library](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup), which has no automatic deletion.
 
 ## Configure and start deliberately
 
@@ -41,7 +57,7 @@ camera acceptance, recognition accuracy, continuous archival recording or a
    configuration without connecting a camera; it does not qualify camera access,
    sustained performance or recorder storage recovery. The normal installer and
    launcher never start recording. No model download or paid inference is added.
-4. Open **Recognition → Connect LAN recorder**. Select the prepared model and
+4. Open **Recognition → Record a LAN camera → Connect LAN recorder**. Select the prepared model and
    appropriate rules. Press **Start recording & analysis** only after approving
    the camera, permitted recording purpose and local retention.
 5. Completed segments appear in the list. **Review segment** checks the exact
@@ -53,6 +69,25 @@ camera acceptance, recognition accuracy, continuous archival recording or a
    explicit later Start, using their originally selected model/rule IDs. Closing
    the page does not stop a session. Closing the local service does. After any
    service restart, recording and analysis remain stopped until another Start.
+
+**Review segment**, **Send to Events** and **Save timing** share one bounded
+transfer at a time, with a two-minute deadline. **Cancel review transfer** stops
+that transfer and keeps the current review; a cancelled handoff sends nothing to
+Events. **Stop recording & analysis** stays available during a transfer while the
+recorder is connected and active. Use Stop explicitly when you want capture and
+analysis to stop; cancelling a review transfer leaves them running.
+
+Leaving Recognition or hiding the page cancels its active review transfer,
+without stopping the recorder. A slower segment review cannot replace a newer
+recording/result choice or source match, including a rejected newer file. Its
+review badge is not marked handled when that opening is superseded. Choose
+**Review segment** again when ready; retained media remains subject to the
+retention policy below.
+
+Status announcements report transitions such as recording, reconnecting, stopping
+or losing contact. Frequently refreshed counters and elapsed times remain readable
+without repeating them through screen-reader announcements on every poll. If
+status becomes unknown, recording may still be running; reconnect to check it.
 
 Only one recorder exists per service and recording directory. It claims the
 existing one-job analyzer while active; separate manual jobs/imports are refused
@@ -73,7 +108,7 @@ also runs on Windows; Linux-only manual `--state-dir` restrictions are unchanged
 | `reserve_mib` | 512 | 256–16384 MiB free-space floor; checked before and during capture and before result retention |
 | Native capture | 1 worker | Existing 2 GiB process bound; input at most 1080p, output at most 960px / 10 sampled fps |
 | Segment | 32 MiB | Video-only VP8/WebM, fully decoded and frame-count checked before completion |
-| Recognition | 1 CPU job | Existing 2 threads, stride 5, 6,000-frame / 300-second / 4 GiB limits; incomplete results are not promoted |
+| Recognition | 1 isolated job | GPU-first service preference with CPU fallback; stride 5, 6,000-frame / 300-second job bounds; CPU and CUDA use their [separate memory policies](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU#resource-policy-and-limits); incomplete results are not promoted |
 | Queue policy | FIFO | Oldest unprotected entries expire by age, count, byte budget or free-space reserve, including pending work |
 | Reconnect | 2–60 seconds | Bounded exponential delay after failure while explicitly running; Stop cancels retries |
 
@@ -255,4 +290,4 @@ available for that later integration; this pilot adds no multi-camera claim.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/lan-recording.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/lan-recording.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
