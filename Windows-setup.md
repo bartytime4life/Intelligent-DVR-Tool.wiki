@@ -4,7 +4,9 @@
 
 ![Workflow diagram for setup windows.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/start.svg)
 
-**Quick path:** Install prerequisites and the isolated PC runtime → prepare local models → run Check → Start the foreground loopback service.
+**Quick path:** Install the isolated PC runtime → run Check → Start the
+foreground loopback service. Prepare a model only for analysis/training; a
+copy-only DVR Companion does not require one.
 
 [Hardware and storage](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Hardware-guide) · [GPU plan](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/GPU-planning) · [Resource limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls) · [Linux](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Linux-setup)
 
@@ -35,7 +37,7 @@ PowerShell alternatives:
 Install uses edge/requirements-qualification.txt in an isolated .venv, creates an
 empty local-feeds.json if absent and exits. Check tests package integrity, pinned
 native libraries, local video/JPEG decoding, temporary storage, config and port
-availability. Start opens the actual local service at http://127.0.0.1:4173.
+availability. Start opens the actual local service at http://127.0.0.1:4298.
 No camera or inference job starts automatically. Ctrl+C stops the foreground app.
 
 Use -Python python or an explicit Python 3.12 path when needed; -NoBrowser avoids
@@ -52,6 +54,17 @@ py -3.12 -m edge.pc_setup --check
 py -3.12 -m edge.pc_setup
 ~~~
 
+## Choose the task before starting
+
+Plain Start enables the preview service. For guided camera-source and OEM folder
+setup, use the DVR Companion launcher, or an analysis-enabled service. The
+companion can start copy-only with no detector model; backup, preview, recording
+and inference still require their own explicit actions. See
+[the PC task paths](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PC-testing#first-real-device-test) and
+[OEM companion setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup). The direct `edge.analyze` CLI defaults to
+OpenCV CPU; the prepared analysis service instead prefers supported CUDA with
+visible CPU fallback. Installing the default runtime alone does not install CUDA.
+
 ## Read-only inventory and local policy
 
 Choose an existing path on the intended recording volume and a new output filename:
@@ -61,7 +74,7 @@ Choose an existing path on the intended recording volume and a new output filena
 .\.venv\Scripts\python.exe -m edge.resources --policy 'C:\PrivateDvr\dvr-resource-policy.json'
 ```
 
-The first command queries only selected volume capacity, OS CPU/RAM totals and the opt-in fixed NVIDIA name/VRAM query. Import its JSON locally in System. The second validates the exported policy only. Neither starts analysis, tunes the OS, creates an array or installs drivers.
+The first command queries only selected volume capacity, OS CPU/RAM totals and the opt-in fixed NVIDIA name/VRAM query. Import its JSON in **System → Advanced planning details → Import local host snapshot**. The second validates the exported policy only. Neither starts analysis, tunes the OS, creates an array or installs drivers.
 
 For an explicitly approved recording/model and new output files:
 
@@ -82,7 +95,7 @@ Paths are examples; validate the rule and ensure directories exist. The selected
 
 The local analysis and DVR preview workers apply Windows **Job Object** process-memory limits and kill-on-close containment [W2]. They do not implement Windows CPU-rate quotas. Changing Task Manager priority is not equivalent to a hard quota; the System page's RAM reserve remains a planning allowance.
 
-Keep the future recording service and the interactive review UI separate. Qualify actual Windows camera/codec compatibility, storage recovery, driver updates, power failure, long sessions and the 100-source workload before unattended use. The Windows CI matrix checks software contracts; it does not perform physical-camera or target-machine acceptance. The Linux-only bounded model-qualification worker is not a Windows feature; its platform-specific cases remain explicitly skipped there.
+Keep any future unattended or multi-source recording service separate from the interactive review UI. The current foreground service already provides explicit single-channel recording. Qualify actual Windows camera/codec compatibility, storage recovery, driver updates, power failure, long sessions and the 100-source workload before unattended use. The Windows CI matrix checks software contracts; it does not perform physical-camera or target-machine acceptance. The Linux-only bounded model-qualification worker is not a Windows feature; its platform-specific cases remain explicitly skipped there.
 
 ## Primary references
 
@@ -92,4 +105,4 @@ Keep the future recording service and the interactive review UI separate. Qualif
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/setup-windows.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/setup-windows.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
