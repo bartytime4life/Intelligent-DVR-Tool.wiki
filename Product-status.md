@@ -1,5 +1,94 @@
 # Product status and evidence
 
+**Merged software baseline verified November 11, 2026 (America/Chicago):**
+[PR #110](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/110) merged
+as [`cb91fa40`](https://github.com/bartytime4life/Intelligent-DVR-Tool/commit/cb91fa40d9d388faacca0785075c8b1986b33773).
+Its tree matches tested head `13355e18`. All four final-head workflows passed:
+[Mac source install](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/43121401882),
+[PC install kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/43121401760),
+[cross-platform checks](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/43121401946)
+and [browser regression](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/43121401878).
+Local verification separately passed 551 Node, 545 Python and four Sites checks;
+300 distinct browser scenarios are covered across full and targeted passing runs.
+The initial four browser expectation failures and their resolutions remain in the
+[guided-experience receipt](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/guided-experience-2026-11-11/README.md).
+The [documentation reconciliation](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/documentation-refresh-2026-11-11/README.md)
+records the source/CI binding and this guide refresh. These are software checks,
+not installation on the owner's computer, physical-device endurance, measured
+recognition accuracy or 100-camera qualification.
+
+**Historical merged baseline verified November 9, 2026:**
+[PR #93](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/93), merged
+as `9ae03ce`, passed all four PR workflows at the identical source tree `fd7b600`.
+Each platform passed 451 frontend and four Sites checks. Python results were
+510 passed on Linux, 424 passed/86 skipped on Windows, and 395 passed/115 skipped
+on Apple silicon. The full 151-case general/Facility browser run and separate
+generated analysis, feed, recorder and backup suites passed. See the
+[revision-bound CI record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/merged-baseline-2026-11-09/README.md).
+CI installation and generated runtime checks remain separate from owner-device,
+recognition-quality and capacity acceptance.
+
+**Current source workflow updates:** **Find a task** opens common jobs directly
+from any workspace. Note drafts remain accessible across navigation and can be
+saved without changing a verdict. Machine plans join reviews/rules in locked
+multi-tab save recovery. Interrupted person imports cannot start later template
+writes; uncertain submitted outcomes retain a downloadable clip and withhold
+duplicate retries. See the [workspace verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/workspace-experience-2026-11-09/README.md)
+and [task guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-handbook#find-the-next-task).
+
+Train warns before leaving unfinished work
+and retains the warning after a requested browser save fails. Reviews and browser
+rules keep both versions when another tab saves over unsaved local work; operators
+can download both, choose a version and manage up to ten preserved conflict copies
+per workspace. OEM and LAN review transfers have cancellation/deadline controls
+that leave Stop available while connected, and status announcements focus on state
+changes. See [review recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Review-and-events#resolve-a-browser-save-conflict),
+[training](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training#leave-or-restart-a-session), [OEM backup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup) and
+[LAN recording](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/LAN-recording). These describe source behavior; the dated
+verification records below keep their original revisions and qualification limits.
+
+Monitor preserves unsent analyzed stills after a source disconnects, with four
+temporary review slots and explicit Send/Dismiss controls. Navigation and tab
+closure warn about pending review; camera Stop and hidden-page shutdown remain
+immediate. See [live review and its limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking#use-live-ai) and the
+[scoped verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/live-review-retention-2026-11-11/README.md).
+
+Live AI also validates startup/frame replies before rendering or adding temporary
+review. Invalid metadata or mismatched run provenance stops that AI run while
+preserving camera preview and earlier observations. See the
+[reply-validation record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/live-reply-validation-2026-11-11/README.md).
+
+Browser still operations also have a shared open/transaction deadline. A stalled
+live still save releases Send and Dismiss, keeps the observation unsent, and cannot
+queue it from a late callback. Outstanding database opens remain bounded and
+late handles close before retry. See the
+[storage recovery record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/bounded-image-storage-2026-11-11/README.md).
+
+Recognition's Send-to-Events handoff can now be cancelled while keeping its loaded
+review. Replaced results/recordings, workspace departure and hidden pages cancel
+the old transfer; late still work cannot queue old observations or clear a newer
+transfer. See [handoff verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/recognition-transfer-2026-11-11/README.md).
+
+Monitor now offers direct goal shortcuts and a guided camera-source setup
+handoff. System starts with storage and browser controls, with advanced planning
+available on demand and unapplied edits still visible. Shared review-opening
+requests prevent older downloads from replacing newer file choices; expired
+live-AI sessions can be rechecked explicitly. Narrow coverage zones receive
+fitted samples, and unsampled areas remain unestimated. Training preserves manual
+thresholds and expanded controls when evidence changes, while automatic trials
+follow their current suggestion. See the
+[guided-experience verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/guided-experience-2026-11-11/README.md)
+for source hashes, controlled regressions, screenshots and remaining limits.
+
+**GPU preference:** live AI and recorded-video analysis now default to GPU first with visible CPU fallback and an explicit CPU override. Actual controlled RTX 5080 checks are recorded in the [GPU-default verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/gpu-default-2026-11-03/README.md); physical-device accuracy and capacity remain separate.
+
+**November 3 source follow-up:** [OEM companion backup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/OEM-backup) adds
+owner-selected watched folders, verified byte-for-byte local copies, durable
+review storage, optional queued analysis and guided private RTSP source/recorder
+setup. Controlled Linux source checks do not establish particular OEM/device,
+Windows/Mac, continuous-recording or 100-camera acceptance. It does not implement
+ONVIF discovery, vendor SDKs or universal proprietary-format analysis.
+
 [Offline tracking evaluation](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Tracking-evaluation) now measures saved traces
 against independently labeled sampled frames, reporting identity switches,
 misses, false tracks, MOTA, IDF1 and reference HOTA. Deterministic synthetic cases
@@ -10,7 +99,7 @@ physical-camera tracking accuracy and multi-camera capacity remain unqualified.
 
 ![Conceptual overview of local camera, recording, review and facility planning.](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/overview.jpg)
 
-**Software baseline verified November 1, 2026 (America/Chicago):** [`main` at `2566d845`](https://github.com/bartytime4life/Intelligent-DVR-Tool/commit/2566d845fbbc7b9f54f98441009a604f2fa513ce), through [PR #71](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/71). Its final tested head `89bf2fca` passed 16 checks, including [Mac installation](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346718983), [Linux/Windows validation](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346718991), [browser regression](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346718947) and [PC install kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346719085). These are software checks, not physical-camera, biometric-accuracy or 100-camera qualification. [Mac source/setup evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/mac-setup-2026-11-01/README.md).
+**Historical software baseline verified November 1, 2026 (America/Chicago):** [`main` at `2566d845`](https://github.com/bartytime4life/Intelligent-DVR-Tool/commit/2566d845fbbc7b9f54f98441009a604f2fa513ce), through [PR #71](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/71). Its final tested head `89bf2fca` passed 16 checks, including [Mac installation](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346718983), [Linux/Windows validation](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346718991), [browser regression](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346718947) and [PC install kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/runs/41346719085). These are software checks, not physical-camera, biometric-accuracy or 100-camera qualification. [Mac source/setup evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/mac-setup-2026-11-01/README.md).
 
 | Recent merged work | Operator-visible change | Boundary |
 | --- | --- | --- |
@@ -21,7 +110,7 @@ physical-camera tracking accuracy and multi-camera capacity remain unqualified.
 | [#75](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/75), [#76](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/76) | [Start AI on a Monitor tile](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking): local detection, numbered short-lived tracks, motion gate and explicit Send to Events; tracks in Recognition; optional local CUDA preference with CPU fallback | Explicit and local; tracking quality, physical cameras and capacity unqualified |
 | [#70](https://github.com/bartytime4life/Intelligent-DVR-Tool/pull/70) | [Visual building placement, room sketching, wall edits, doorways, windows and stairs](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning) | Editable planning geometry and visibility estimates; no survey or building-code certification |
 
-**Visual baseline:** the [new atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) shows the merged `2566d845` interface in a clean local browser session. Recognition, Events and Zones examples use generated flat-color video and a constant-output test model. The hero is conceptual ImageGen artwork; ten SVGs explain operator steps. [Capture and generation provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance). The five PR #61 screenshots and October 27 generated tour remain preserved as dated collections. Wiki publication has its own history; repository mirrors alone do not publish it.
+**November 1 visual baseline:** the [atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) retains the merged `2566d845` interface in a clean local browser session. Recognition, Events and Zones examples use generated flat-color video and a constant-output test model. The hero is conceptual ImageGen artwork; ten SVGs explain operator steps. [Capture and generation provenance](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-provenance). The five PR #61 screenshots and October 27 generated tour remain preserved as dated collections. Wiki publication has its own history; repository mirrors alone do not publish it.
 
 **Field-testing guidance (October 31, 2026):** use the [field-acceptance runbook](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Field-acceptance) with the [PC kit](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PC-testing) to verify real webcam, RTSP, recording, review and interruption behavior. CI, simulated feeds and generated recordings below are not field acceptance.
 
@@ -41,7 +130,7 @@ is backed up instead of overwritten, other tabs' saves are adopted, unsaved
 facility edits prompt before leaving, facade-mounted cameras keep coverage,
 Windows file-sharing and non-ASCII path failures are handled, the local service
 handles requests concurrently, and on Linux it refuses other accounts on the same
-computer. The interface font is now bundled. [Test evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/review-fixes-2026-10-30/README.md).
+computer. The interface font is now bundled. [Test evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/review-fixes-2026-10-30/README.md).
 Four follow-up pull requests merged on October 31 (#47–#50): local observation
 stills and keyboard review with filters, CSV and bulk dismiss; zones drawn on a
 camera still with an analyzer-ready rule export; pixel-density and coverage
@@ -65,7 +154,7 @@ October 30 LAN-recorder follow-up: [one configured RTSP channel](https://github.
 now supports explicit sampled segment capture, bounded retention, reconnects,
 restart recovery and the existing local analysis/review path. It is a one-camera
 pilot with visible gaps/drops, not gapless recording or multi-camera qualification.
-See its [separate evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/lan-recorder-2026-10-30/README.md).
+See its [separate evidence](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/lan-recorder-2026-10-30/README.md).
 
 October 30 recording-workflow baseline: explicit browser-webcam clips, opt-in
 same-computer recording import, pinned local model preparation, and printable
@@ -86,11 +175,11 @@ preview lifecycle, with attribution, retrieval age and snapshot labels. See the
 [public-webcam boundary](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Public-webcams). External-provider availability and
 capture freshness remain unqualified; no public source is enabled by default.
 
-Local recording analysis now has a bounded same-origin CPU job service and
-Recognition controls for explicit selection, progress, cancellation and automatic
-source matching. See [setup, resource limits and recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service).
-This is a recording workflow; live cameras, tracking, representative accuracy and
-100-camera acceptance remain separate gates.
+The October 29 recording milestone introduced the bounded same-origin CPU job
+service and source-matched Recognition controls. Today's service adds GPU
+preference/fallback, explicit live AI and short-lived tracks, as described in the
+capability register. [Setup, resource limits and recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service)
+remain distinct from representative accuracy and 100-camera acceptance.
 
 **Historical audited application baseline (October 27–28, 2026; not the current HEAD):**
 [`82c862c68735720b8840461fc624e8dbe148a53a`](https://github.com/bartytime4life/Intelligent-DVR-Tool/commit/82c862c68735720b8840461fc624e8dbe148a53a)
@@ -107,7 +196,7 @@ The one-camera LAN recorder has separate controlled-source test evidence, not
 physical-device acceptance. The optional CUDA route has bounded
 owner-PC execution evidence in its dated record.
 
-The [facility follow-up](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/facility-2026-10-28/README.md) records the
+The [facility follow-up](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/facility-2026-10-28/README.md) records the
 newer source/check scope separately from the historical baseline counts below.
 
 The facility workspace starts blank on new installs and supports independent named
@@ -118,19 +207,19 @@ saves migrate without deleting the original. See [saved facilities](https://gith
 
 | Capability | Implemented baseline and source | Evidence and next gate |
 | --- | --- | --- |
-| Monitor/review | Real-source chooser, explicit webcam/local RTSP/approved public preview, queue, notes, history, zones and exports; [workspace source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/src/App.jsx) | Starts with no camera images and no automatic activation; live AI runs only after **Start AI** on a tile. [Current screenshot](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/monitor.jpg) and [feed guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources). Physical-device compatibility and sustained operation remain unqualified. |
+| Monitor/review | Real-source chooser, explicit webcam/local RTSP/approved public preview, queue, notes, history, zones and exports; [workspace source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/src/App.jsx) | Starts with no camera images and no automatic activation; live AI runs only after **Start AI** on a tile. [November 11 screenshot](https://raw.githubusercontent.com/bartytime4life/Intelligent-DVR-Tool/df6377f032b91f9bae49c7786af501bc72ce068e/docs/media/guided-experience-2026-11-11/04-monitor-after.jpg) and [feed guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Camera-sources). Physical-device compatibility and sustained operation remain unqualified. |
 | Local video and receipts | Explicit video preview and receipt import; [offline CLI](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Edge-CLI) | Preview does not analyze. Imported events do not borrow sample images. |
-| Recording recognition | Explicit local CPU jobs with recording/model/rule selection, progress/cancel and automatic source-matched review; optional CLI bundle import, paused sample overlays, class counts and Event handoff; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service) | HTTP/native/browser job qualification in the [service record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/local-analysis-2026-10-29/README.md); earlier CPU/contract checks in the [recognition record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/recognition-2026-10-29/README.md). Scene counts are sampled detections, not learned scene interpretation or identity; new results add short-lived tracks. Live deployment/accuracy remain unqualified. |
-| Live AI and tracking | **Start AI** on a Monitor tile: local YOLOX-S detection (CPU default, optional Windows/Linux CUDA preference with explicit CPU fallback) with a motion gate, ByteTrack-style short-lived tracks, the existing rule engine and explicit **Send to Events**; at most two cameras, one frame in flight, 15-minute sessions. Recording analysis adds the same tracks to traces and Recognition; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking) · [tracker](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/tracking.py) · [live worker](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/live_worker.py) | Unit, protocol and fixture-model checks, a Chromium synthetic-camera browser test, and a development run of the actual pinned model on one local owner clip (about 80–90 ms per frame on an Apple M4 CPU). The [November 2 live GPU record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/live-gpu-2026-11-02/README.md) adds deterministic selection/recovery tests and actual CPU execution/fallback evidence; GPU timing/parity could not be measured in that session. Tracking quality (MOTA/IDF1/HOTA), physical-camera behavior, Windows/Linux GPU execution and multi-camera capacity remain unqualified. Track numbers are not identities. |
-| Guided training | Named camera views can accumulate up to 50 confirmed sessions in this browser. Compatible calibration sessions inform threshold suggestions equally; saved recordings guard against regressions. A separate 20-second fresh check, sample counts, JSON receipt and explicit Recognition rule selection remain required. [Guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training) | [Cumulative-session verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/cumulative-training-2026-11-02/README.md) covers generated-camera persistence, pooling and apply gating. Threshold tuning does not retrain detector weights or guarantee accuracy gains. Older summary-only history is preserved separately; representative detection accuracy needs independently labeled recordings. |
+| Recording recognition | Explicit GPU-preferred local jobs with visible CPU fallback, recording/model/rule selection, progress/cancel and automatic source-matched review; optional CLI bundle import, paused sample overlays, class counts and Event handoff; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Local-analysis-service) | HTTP/native/browser job qualification in the [service record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/local-analysis-2026-10-29/README.md); earlier CPU/contract checks in the [recognition record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/recognition-2026-10-29/README.md). Scene counts are sampled detections, not learned scene interpretation or identity; new results add short-lived tracks. Live deployment/accuracy remain unqualified. |
+| Live AI and tracking | **Start AI** on a Monitor tile: local YOLOX-S detection (CUDA preferred when supported, visible CPU fallback and an explicit CPU override) with a motion gate, ByteTrack-style short-lived tracks, the existing rule engine and explicit **Send to Events**; at most two cameras, one frame in flight, 15-minute sessions. Recording analysis adds the same tracks to traces and Recognition; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-AI-and-tracking) · [tracker](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/tracking.py) · [live worker](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/live_worker.py) | Unit, protocol and fixture-model checks, a Chromium synthetic-camera browser test, and a development run of the actual pinned model on one local owner clip (about 80–90 ms per frame on an Apple M4 CPU). The [November 2 live GPU record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/live-gpu-2026-11-02/README.md) adds deterministic selection/recovery tests and actual CPU execution/fallback evidence; GPU timing/parity could not be measured in that session. The [November 3 GPU-default record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/gpu-default-2026-11-03/README.md) separately records controlled RTX 5080 execution. Current-source synthetic tracker checks do not qualify physical-camera tracking quality, other OS/GPU combinations or multi-camera capacity. Track numbers are not identities. |
+| Guided training | Named camera views can accumulate up to 50 confirmed sessions in this browser. Compatible calibration sessions inform threshold suggestions equally; saved recordings guard against regressions. A separate 20-second fresh check, sample counts, JSON receipt and explicit Recognition rule selection remain required. [Guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training) | [Cumulative-session verification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/cumulative-training-2026-11-02/README.md) covers generated-camera persistence, pooling and apply gating. Threshold tuning does not retrain detector weights or guarantee accuracy gains. Older summary-only history is preserved separately; representative detection accuracy needs independently labeled recordings. |
 | Enrolled-person suggestions | Consent-gated local templates, baseline checks, explicit matching within a local job's person boxes, Confirm and Not this person; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Person-enrollment) | Templates stay in the local service; no face embeddings in the browser, automatic identity decisions or automatic Events/export handoff; accuracy and anti-spoofing remain unqualified |
-| Facility planning | Map-first task selector, buildings/floors/rooms/labels, camera aim/coverage/rehearsal, local image diagnostics, experimental ground-plane calibration, export and Undo; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning) | Current [interface screenshot](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/facility.jpg), [pixel limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Image-diagnostics) and [calibration constraints](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Planar-calibration). Coverage and distances require real marker/optical qualification; simulated handoffs remain unverified. |
-| Find and draft a site | Submitted Photon search, GPS/numeric origin, map-pin suggestion, rectangular/custom polygon area, selectable services, offline JSON file/paste; opt-in Streets (OSM) and Aerial (USGS/NAIP, contiguous U.S.) map layers for tracing, with map preview of a suggested site; one-click **Find mapped buildings** with click-to-include/exclude drafts on the map; [service source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/src/facility-services.mjs) · [map layers](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning#real-map-layer) | [Six Chromium scenarios](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/facility-2026-10-27/README.md) use recorded geometry/mocked services; map-layer and one-click draft scenarios use stand-in pictures and the recorded Eppan extract. Public Overpass endpoints timed out in live testing on 2026-11-01. External availability, real GPS, imagery positional accuracy and novice completion remain unqualified. |
-| OSM geometry | Facility v2, complete simple ways and supported outer/inner relations, raised bases and independent parts; [adapter](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/src/facility-starter.mjs) | Review and provenance survive apply/export. Courtyards/bases survive edits, rendering and coverage. Overlapping parts/envelopes and invalid/incomplete geometry remain excluded. [Limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability). |
-| System controls | Planning arithmetic, applied browser limits, setup/policy exports and host-snapshot import; [control contract](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls) | Browser controls and analyzer thread/frame caps have explicit scopes. RAM/VRAM/power/storage estimates are not OS quotas or activated hardware. |
-| Offline detection | One local recording per run, default OpenCV CPU and explicit pinned YOLOX-S CUDA option, bounded rule receipts/traces with backend metadata; [analyzer](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/analyze.py) | [CUDA qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/cuda-2026-10-28/README.md) covers the owner PC and bounded inputs. Field/event accuracy, sustained capacity and other GPU/OS combinations remain unqualified. No detector weights are bundled. |
+| Facility planning | Map-first task selector, buildings/floors/rooms/labels, camera aim/coverage/rehearsal, local image diagnostics, experimental ground-plane calibration, export and Undo; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning) | Dated [November 1 interface screenshot](https://raw.githubusercontent.com/wiki/bartytime4life/Intelligent-DVR-Tool/docs/media/guide/facility.jpg), [pixel limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Image-diagnostics) and [calibration constraints](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Planar-calibration). Coverage and distances require real marker/optical qualification; simulated handoffs remain unverified. |
+| Find and draft a site | Submitted Photon search, GPS/numeric origin, map-pin suggestion, rectangular/custom polygon area, selectable services, offline JSON file/paste; opt-in Streets (OSM) and Aerial (USGS/NAIP, contiguous U.S.) map layers for tracing, with map preview of a suggested site; one-click **Find mapped buildings** with click-to-include/exclude drafts on the map; [service source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/src/facility-services.mjs) · [map layers](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-planning#real-map-layer) | [Six Chromium scenarios](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/facility-2026-10-27/README.md) use recorded geometry/mocked services; map-layer and one-click draft scenarios use stand-in pictures and the recorded Eppan extract. Public Overpass endpoints timed out in live testing on 2026-11-01. External availability, real GPS, imagery positional accuracy and novice completion remain unqualified. |
+| OSM geometry | Facility v2, complete simple ways and supported outer/inner relations, raised bases and independent parts; [adapter](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/src/facility-starter.mjs) | Review and provenance survive apply/export. Courtyards/bases survive edits, rendering and coverage. Overlapping parts/envelopes and invalid/incomplete geometry remain excluded. [Limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Facility-setup-reliability). |
+| System controls | Basic storage/browser settings first, advanced planning on demand, preserved drafts, planning arithmetic, applied browser limits, setup/policy exports and host-snapshot import; [control contract](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Resource-controls) | Browser controls and analyzer thread/frame caps have explicit scopes. RAM/VRAM/power/storage estimates are not OS quotas or activated hardware. |
+| Offline detection | One local recording per run, default OpenCV CPU and explicit pinned YOLOX-S CUDA option, bounded rule receipts/traces with backend metadata; [analyzer](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/analyze.py) | [CUDA qualification](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/cuda-2026-10-28/README.md) covers the owner PC and bounded inputs. Field/event accuracy, sustained capacity and other GPU/OS combinations remain unqualified. No detector weights are bundled. |
 | Evaluation | Annotation matching, precision/recall, timing distributions and reviewed false alerts; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Offline-evaluation) | Synthetic fixtures verify calculation/evidence plumbing. Approved representative labels and held-out quality measurement remain required. |
-| Scale preparation | Bounded fair scheduler, explicit 1–4 thread processors, optional Linux process supervision/local outcome journal and virtual-time 100/125-source tests; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan) | [Thread trials](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/workers-2026-10-28/README.md), [process recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/recovery-2026-10-28/README.md) and [parent-crash journal](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/journal-2026-10-28/README.md) use bounded offline inputs. The [batching record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/batching-2026-10-28/README.md) separates atomic commits/index changes from consumer acknowledgment timing. Durable dispatched outcomes are optional; the scale subsystem is not integrated with multi-camera live ingest/recording, per-camera rule state or distributed services; physical/sustained 100-camera operation remains unqualified. |
+| Scale preparation | Bounded fair scheduler, explicit 1–4 thread processors, optional Linux process supervision/local outcome journal and virtual-time 100/125-source tests; [guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/100-camera-plan) | [Thread trials](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/workers-2026-10-28/README.md), [process recovery](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/recovery-2026-10-28/README.md) and [parent-crash journal](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/journal-2026-10-28/README.md) use bounded offline inputs. The [batching record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/batching-2026-10-28/README.md) separates atomic commits/index changes from consumer acknowledgment timing. Durable dispatched outcomes are optional; the scale subsystem is not integrated with multi-camera live ingest/recording, per-camera rule state or distributed services; physical/sustained 100-camera operation remains unqualified. |
 | Linux/Windows delivery | Pinned isolated install, prebuilt PC kit, integrity/readiness checks and foreground loopback service; [PC guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/PC-testing) | Fresh extracted-kit installation, repeated install/settings preservation and HTTP startup are checked on Linux/Windows CI. Physical-device/target-PC and unattended service acceptance remain separate. |
 | macOS source delivery | Repeatable Apple silicon Install/Check/Start, exact wheel hashes, pinned model preparation and update preservation; [setup](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Mac-setup) | Mac CI checks installation/readiness, repeat installation and preservation. Local setup receipts remain separate from camera/accuracy qualification. No Mac worker address-space memory cap. |
 
@@ -146,9 +235,9 @@ saves migrate without deleting the original. See [saved facilities](https://gith
 
 The **historical October 27 audited baseline**, not the latest `main`, has 46 frontend + 4 packaging passes per platform,
 66 Python passes on Linux, and 63 Python passes/3 skips on Windows. Six browser
-scenarios ran separately. See the [exact record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/facility-2026-10-27/README.md).
+scenarios ran separately. See the [exact record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/facility-2026-10-27/README.md).
 
-Later [October 28 native execution](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/native-2026-10-28/README.md)
+Later [October 28 native execution](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/native-2026-10-28/README.md)
 ran all 77 Python cases without skips, the actual pinned pretrained model, and
 a 20-frame synthetic recording on an isolated cloud CPU. Its repaired package
 pins, measured timings and failures are recorded separately. It does not measure
@@ -161,18 +250,18 @@ source/log collector, listed-file integrity verification and a workload-plan
 preflight. These preparation tools do not run inference or qualify any operating
 capacity; their tests belong to their own revision, not the baseline counts above.
 
-The [owner-PC continuation](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/host-2026-10-28/README.md) now records local AI execution, isolated GPU output agreement, short public-feed loads and fixed person-image metrics with source hashes and sanitized receipts. The local adapter/UI changes and private GPU harness are not included in this published implementation baseline. Production integration, representative video/event accuracy, sustained recording and 100-camera acceptance remain unqualified.
+The [owner-PC continuation](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/host-2026-10-28/README.md) now records local AI execution, isolated GPU output agreement, short public-feed loads and fixed person-image metrics with source hashes and sanitized receipts. That dated record distinguishes its then-unpublished local changes and private GPU harness from the public source at the time; later public GPU and service delivery has separate records above. Production integration, representative video/event accuracy, sustained recording and 100-camera acceptance remain unqualified.
 
 [Issue #6](https://github.com/bartytime4life/Intelligent-DVR-Tool/issues/6) retains
 overlapping-part decomposition, installed/live-service delivery, real-site checks
 and the novice study. The proposed 80% unaided completion and median under three
 minutes with 5–8 novices have not been measured.
 
-The [capacity target](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/capacity-target.json) still needs accepted codec,
+The [capacity target](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/capacity-target.json) still needs accepted codec,
 resolution/source FPS, analysis cadence, delay, retention and hardware/worker
 values. Qualification must distinguish recording, analytics and browser workloads.
 
-The [current visual atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) distinguishes actual controlled-browser UI from illustrative diagrams and the archived fictional-camera tour. New screenshots are traceable to merged source `2566d845` and the documented clean local capture procedure; older CI captures retain their original GitHub Actions job. Neither collection qualifies a physical camera.
+The [current visual atlas](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Visual-atlas) distinguishes actual controlled-browser UI from illustrative diagrams and the archived fictional-camera tour. November 11 Monitor/System captures bind to PR #110 head `13355e18`; the November 1 collection remains bound to `2566d845`, and older CI captures retain their original GitHub Actions job. None qualifies a physical camera.
 
 The hosted app and published wiki require their own revision/publication checks.
 A repository merge or green CI run does not establish deployed-version parity.
@@ -185,4 +274,4 @@ no software license; third-party licenses remain separate. See
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/product-status.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/product-status.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
