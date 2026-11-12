@@ -20,6 +20,26 @@ uses `--analysis --recorder-config local-recorder.json` on Linux or
 until Start recording & analysis in Recognition. Its segment recovery works on
 both OSes; existing Linux-only manual last-analysis recovery is unchanged.
 
+## Local addresses
+
+| Open this | Address |
+| --- | --- |
+| DVR Monitor, Train and Facility | [Monitor](http://127.0.0.1:4298/#monitor) · [Train](http://127.0.0.1:4298/#train) · [Facility](http://127.0.0.1:4298/#facility) |
+| Standalone Training Lab | [Open the Lab](http://127.0.0.1:4188/) after starting the extracted package with Start-Lab-Linux.sh or Start-Lab-Windows.cmd |
+| Ollama runtime for a local assistant | `http://127.0.0.1:11434` |
+
+The DVR also serves an [entry page for the standalone Lab](http://127.0.0.1:4298/ollama-lab/offline.html).
+The full standalone workbench and its saved sessions live at the Lab address.
+A frontend-only Vite preview uses the PC port too. Run the native launcher to use local DVR services.
+
+**Updating an existing installation.** Browser reviews and facility plans belong
+to the original browser profile, hostname and port. To keep using records made
+on 4173 or 4299, start the DVR with that same port (for example
+`bash Start-Training-Linux.sh --port 4299` or `Start-Windows.cmd --port 4299`).
+Alternatively, export supported data at the old origin and import it at 4298.
+For the native launcher, an explicit port takes precedence over `DVR_PORT`.
+For Vite alone, pass `--port` to override the default. The macOS source launcher uses 4180.
+
 ## Get the PC kit
 
 Open the [PC install kit workflow](https://github.com/bartytime4life/Intelligent-DVR-Tool/actions/workflows/pc-install.yml).
@@ -65,7 +85,7 @@ Inside the extracted **Intelligent-DVR-PC** folder:
    **READY for explicit PC testing**. Recording analysis may say NOT_CONFIGURED;
    that is expected for webcam/DVR preview tests.
 3. Double-click **Start-Windows.cmd**. Keep its terminal open. It opens
-   **http://127.0.0.1:4173/** in your browser. Stop with Ctrl+C.
+   **http://127.0.0.1:4298/** in your browser. Stop with Ctrl+C.
 
 If Windows or organizational policy blocks the download, have the operator
 review/approve it normally. Do not disable protections. The .cmd entry points do
@@ -92,7 +112,7 @@ bash scripts/run-linux.sh --check
 bash scripts/run-linux.sh
 ~~~
 
-The last command opens **http://127.0.0.1:4173/**. Keep its terminal open and stop
+The last command opens **http://127.0.0.1:4298/**. Keep its terminal open and stop
 with Ctrl+C. **DVR_PYTHON=/path/to/python3.12** selects an interpreter;
 **--no-browser** suppresses browser opening.
 
@@ -122,20 +142,33 @@ probe retain their separate platform and field-acceptance boundaries.
    webcam. Grant permission for this local app. No microphone is requested.
    Verify moving frames, disconnect and reconnect. Leave Monitor or hide the
    page and confirm capture stops.
-2. **DVR/IP camera:** stop the app and edit local-feeds.json using
-   edge/local-feeds.example.json as the shape. Enter the device's actual private
-   IPv4, RTSP/TCP port, exact substream path and viewer account locally. Restrict
-   this plaintext credentials file to your OS account (on Linux:
-   **chmod 600 local-feeds.json**). Check reports **WARN: dvr_config_permissions**,
-   and Start prints a warning, while group or other accounts can read it. Run Check, Start, then
-   Set up local DVR → Load configured DVR sources → select channel → Connect DVR channel.
+2. **DVR/IP camera:** for guided setup, stop the preview app and launch
+   **Start-DVR-Companion-Linux.sh** or **Start-DVR-Companion-Windows.cmd**.
+   This makes the setup connection available without requiring a recognition
+   model; backup remains paused. In Monitor choose **Local DVR / IP camera →
+   Add camera or DVR source**. Recognition opens **Use my existing DVR**;
+   choose **Connect to this computer**, enter the authorized private IPv4,
+   RTSP/TCP port, exact channel path and viewer account, then **Save camera
+   source**. Saving does not connect or record. Return to Monitor, load/refresh
+   configured DVR sources, select the saved channel and choose **Connect DVR
+   channel**. A guided save updates this running service without a restart.
 3. **Recovery:** disconnect. Try an incorrect channel in a disposable test
    configuration, observe the error, restore the settings, restart and reconnect.
-   Changing the source catalog requires restarting.
+   Manual changes to the source file require restarting; guided additions do not.
 4. **Short soak:** watch one source for several minutes and note freezes/errors.
    DVR previews deliberately end after 15 minutes; reconnect explicitly. Test
    1/2/4 visible tiles. The service has a four-preview cap; 100 configured choices
    do not establish 100 active-source capacity.
+
+For a plain preview-only launch, manual configuration remains available: stop
+the app, edit `local-feeds.json` using `edge/local-feeds.example.json`, run Check
+and restart. The guided form requires the Companion or analysis-enabled launch;
+a plain preview launch does not enable its backup-session connection. Credentials
+stay in this local plaintext file, never in exported plans or public issues.
+Guided saves create a private file; for an existing manually configured file on
+Linux, use `chmod 600 local-feeds.json`. Check reports
+**WARN: dvr_config_permissions**, and Start prints a warning, while group or
+other accounts can read it.
 
 Check never contacts camera endpoints. Passing proves software setup, not device
 availability, firmware/codec compatibility or latency. Use a <=1080p substream.
@@ -163,10 +196,32 @@ request. See the [public-webcam guide](https://github.com/bartytime4life/Intelli
 Snapshots show retrieval age, not verified capture time. Local footage is not
 uploaded. Public providers, logins, HTML players and HLS formats are not bundled.
 
+## OEM backups without a recognition model
+
+After Install, use **Start-DVR-Companion-Linux.sh** or
+**Start-DVR-Companion-Windows.cmd**. Open **Recognition → Use my existing DVR →
+Connect to this computer**. Without a prepared analysis catalog, the app reports
+**Copy-only mode**: choose otherwise empty approved source and separate backup
+folders, save settings, then explicitly start backup. No trained weights are
+required, and analysis cannot be enabled through the UI or API in this mode.
+Use only generated input until a particular completed OEM export is approved.
+
+Readiness: `bash scripts/run-linux.sh --companion --check` or PowerShell
+`.\scripts\Start-IntelligentDvr.ps1 -Companion -Check`. Check examines settings
+folder readiness without creating it or starting any work. The existing Python
+3.12/CPU dependency installation still applies. A copied file is not a decode,
+recognition-quality, CUDA or physical-device pass.
+
+Prepare your approved existing model later with the commands below, then restart
+the companion. Existing copy-only library settings and items stay in their
+original location. Automatic analysis still requires an explicit choice.
+
 ## Optional recording recognition
 
-Previews do **not** record or run live AI. Recognition analyzes a deliberately
-selected existing recording. Bring your own verified compatible model; no weights
+Connecting a preview starts neither recording nor AI. With analysis configured,
+Monitor's separate **Start AI** action enables bounded live detection;
+Recognition analyzes a deliberately selected existing recording. Bring your own
+verified compatible model; no weights
 are downloaded by the installer. Configure paths, labels and rules with
 edge/local-analysis.example.json and the
 [analysis guide](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/main/docs/local-analysis-service.md).
@@ -266,7 +321,7 @@ local-feeds.json or private recordings as diagnostics.
 | WARN: dvr_config_permissions | Other accounts can read local-feeds.json; run chmod 600 local-feeds.json (readiness still passes) |
 | Browser cannot play analyzed video | Convert a copy to a supported codec, then analyze that copy |
 
-Use the same browser profile and exact **http://127.0.0.1:4173** origin for
+Use the same browser profile and exact **http://127.0.0.1:4298** origin for
 continuity. A changed port/origin has separate browser storage. Export reviews,
 rules and facility plans before updates; browser storage is not a backup.
 
@@ -312,13 +367,16 @@ continue to support custom configurations. Recovery remains opt-in on Linux;
 add its existing `--state-dir` option when wanted. See
 [capture, analysis, reporting and retention](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Recording-workflow). The pinned
 model source and license are recorded in
-[`edge/candidates/opencv-zoo-yolox-s-2022nov.json`](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/edge/candidates/opencv-zoo-yolox-s-2022nov.json).
+[`edge/candidates/opencv-zoo-yolox-s-2022nov.json`](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/edge/candidates/opencv-zoo-yolox-s-2022nov.json).
 
 ## Optional GPU for live Monitor detection
 
-CPU is still the normal installation and launch default. The opt-in live CUDA
-preference is available with analysis: --live-backend cuda-preferred on Linux,
-or -LiveBackend cuda-preferred through the Windows PowerShell launcher.
+The normal installation is CPU-only; analysis launches prefer CUDA for both
+live and recorded inference with a visible CPU fallback. The equivalent explicit
+live preference is `--live-backend cuda-preferred` on Linux or
+`-LiveBackend cuda-preferred` through the Windows PowerShell launcher. Choose
+`opencv-cpu` instead for an explicit CPU override. The direct `edge.analyze` CLI
+separately retains its OpenCV CPU default.
 Prepare the isolated runtime separately and run the generated-input benchmark
 before any camera test. Read [live GPU setup, fallback and resource limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU);
 its Windows/Linux GPU acceptance and optional GPU installer remain unqualified.
@@ -326,4 +384,4 @@ Install and Check never initialize a GPU or start a camera.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/pc-testing.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/pc-testing.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
