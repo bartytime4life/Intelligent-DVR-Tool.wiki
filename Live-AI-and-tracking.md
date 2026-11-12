@@ -28,26 +28,93 @@ labeled footage (see [measure it](#measure-before-relying-on-it)).
 ## Use live AI
 
 1. Start the local app (**Start-Mac.command**, or the PC launcher) with analysis
-   configured. Monitor shows **Live AI · YOLOX-S · runs on this computer** when the
-   model is ready. A static or hosted copy of the interface shows why AI is
-   unavailable instead.
-2. Connect a webcam, DVR channel or approved public webcam as usual.
+   configured. Starting the app does not start inference.
+2. Connect a webcam, DVR channel or approved public webcam as usual. Live AI
+   settings list the configured model and rules; that availability check is not
+   proof of model execution. A static or hosted copy explains why local AI is
+   unavailable. The running tile reports the actual backend after explicit Start.
 3. If several rule sets exist (for example ones saved by [Guided training](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Guided-training)
    or exported from [Zones](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Zones)), choose one in **Rules**.
 4. Press **Start AI** on the tile. Teal solid boxes are tracked objects with their
    track number; dashed grey boxes are detections not yet confirmed as a track.
 5. When a rule fires, an amber observation appears under the tile. **Send to
    Events** puts it in the review queue with the analyzed still frame. Nothing
-   reaches Events automatically. Observations stay sendable after **Stop AI**. If
+   reaches Events automatically. Observations stay sendable after **Stop AI** or
+   disconnecting the preview. A disconnected source with unsent observations stays
+   on the wall and in **Camera sources** as a temporary review card, without a
+   camera image or active analysis. If
    this browser cannot store the still (private browsing, full storage), the
    observation is not sent and stays on the tile so you can retry.
 6. If AI stops with an error (for example, the worker took too long), press
    **Start AI** again on the same tile; unsent observations are kept.
+   If the local service restarted and the session expired, choose **Check again**
+   in Live AI settings first, then explicitly **Start AI**. Rechecking preserves
+   the camera preview and unsent observations; it does not start inference.
 7. Press **Stop AI**, disconnect the camera, leave Monitor or hide the page to stop.
 
-The tile reports what the AI is doing: counts of what it currently sees, analyzed
+The tile reports class counts from its most recent analyzed frame, analyzed
 frames per second, the time this computer took for the last frame, still frames
-skipped by the motion gate, frames dropped while busy, and tracks seen so far.
+skipped by the motion gate, frames dropped while busy, rejected frames, and tracks
+seen so far. Before the first result it says it is waiting; a missing reply is
+never labeled as an empty scene. Counts and boxes both disappear when that
+frame is more than 1.5 seconds old, and return with a fresh reply.
+
+Each tile keeps at most 20 recent observations in memory. New observations can
+replace older ones; a visible counter reports how many **unsent** observations
+were replaced, including across AI restarts on that tile. Copies already sent to
+Events do not count as lost. Send important observations to Events promptly.
+Up to four sources can hold unsent live review at once (at most 80 unsent
+observations). Starting or running AI reserves a slot before its first result.
+When slots are full, another source can still connect for preview, but its
+**Start AI** waits until you stop a source's AI and send or dismiss its unsent
+observations. Empty disconnected cards disappear and release their stills;
+successfully sent stills also leave the tile's memory.
+
+**Stop AI**, **Disconnect**, **Disconnect all** and hiding the page keep the
+temporary review available in Monitor and stop camera/AI activity immediately in
+this page. Returning to the page never reconnects or starts AI automatically.
+Leaving Monitor warns before discarding unsent observations; closing or reloading
+the tab requests the browser's leave warning. Confirming departure clears the
+temporary list and its replacement counter. Events retains only the observations
+you explicitly sent. This temporary review does not survive a reload or app restart.
+
+Only one live still is saved to Events at a time. While **Saving still…** appears,
+other Send buttons and that observation's Dismiss button wait; camera Stop and
+Disconnect remain available. A submitted Send can finish even after you confirm
+leaving Monitor. If another live still is still saving when you return, wait for
+it to finish before retrying Send. A failed save leaves the observation unsent.
+
+Each browser image operation has a five-second budget for opening storage and
+finishing its transaction together. If it cannot finish, **Saving still…** ends,
+Send and Dismiss become available again, and the observation stays unsent. Free
+browser storage, close other app tabs or check private-browsing restrictions,
+then retry. A late completion cannot send it automatically. If the browser is
+still finishing an old database open, retries fail promptly until that open ends;
+they do not pile up more requests. Camera Stop and Disconnect stay available.
+Browser suspension can delay timer delivery until the page runs again.
+
+If Monitor says **Live AI setup needs attention**, camera preview stays available
+and **Start AI** remains disabled. Run the platform's **Check** command, restart
+the local app if needed, then choose **Check again** in Monitor. A successful
+check restores the listed model and rules without reconnecting the camera or
+starting analysis. If restarting the local service ended a network preview,
+reconnect that source separately. Replies from replaced checks cannot replace
+newer choices.
+
+If a tile reports **Local AI sent an invalid or mismatched reply**, only that
+AI run stops in this page. The camera preview and earlier unsent observations
+remain available. Run the platform's **Check** command, restart the local service
+if needed, then press **Start AI** explicitly to retry. You can still send an
+earlier observation to Events; an invalid reply never replaces its analyzed still.
+Monitor requests Stop for the accepted AI session, and an unconfirmed local
+session expires after its existing 15-second lease.
+
+Startup and frame replies are validated before displaying metadata, boxes,
+counts or new observations. Frames must belong to the accepted camera, session
+and model fingerprint, with the same model/rule selections when supplied.
+Malformed, oversized or duplicate observation data rejects the whole reply.
+This checks consistency of local service data; it does not establish recognition
+accuracy or authenticate a physical camera.
 
 ### Limits
 
@@ -61,6 +128,7 @@ skipped by the motion gate, frames dropped while busy, and tracks seen so far.
 | Frame deadline | 6 s for transfer and reply together; a worker that stops reading is stopped | No request or session can hang |
 | Worker | CPU memory/CPU-time caps; optional CUDA has a separate bounded policy | See [GPU resource policy](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU#resource-policy-and-limits); macOS has no memory cap |
 | Boxes | hidden 1.5 s after their frame | Old boxes never sit over newer video |
+| Temporary live review | 4 sources × 20 observations, plus at most 1 submitted still save | Full review slots refuse another AI start; preview and Stop remain available |
 
 On the owner's Apple M4 Mac, the pinned YOLOX-S CPU model took about 80–90 ms per
 frame with two threads in development checks on one 960×540 test clip. That is a
@@ -68,11 +136,14 @@ single-machine development observation, not a qualified latency or capacity figu
 
 ## Optional GPU execution
 
-CPU remains the default. On Windows/Linux, an explicit service preference can
-try the existing pinned ONNX Runtime CUDA backend for YOLOX-S. GPU startup must
+The local service defaults to a GPU-first preference. On Windows/Linux, an
+eligible YOLOX-S session tries the pinned ONNX Runtime CUDA backend; macOS and
+unsupported profiles use CPU. GPU startup must
 prove actual CUDA-only execution; a failed attempt starts a fresh CPU worker.
-The tile shows its actual backend and fallback reason. See [setup, recovery and
-resource limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU) and the [November 2 measurement record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/verification/live-gpu-2026-11-02/README.md).
+Use `--live-backend opencv-cpu` to select CPU explicitly. The tile shows its
+actual backend and fallback reason; a preference or available provider is not
+execution evidence. See [setup, recovery and
+resource limits](https://github.com/bartytime4life/Intelligent-DVR-Tool/wiki/Live-GPU) and the [November 2 measurement record](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/live-gpu-2026-11-02/README.md).
 
 ## How it works
 
@@ -86,7 +157,8 @@ camera tile ──JPEG (≤960 px, ≤5/s)──▶ local service ──▶ live
 ```
 
 **Detection.** The pinned OpenCV Zoo YOLOX-S model (Ge et al., 2021), trained on
-the 80 COCO classes (Lin et al., 2014), runs by default on the CPU through OpenCV DNN (or the optional verified CUDA path) with
+the 80 COCO classes (Lin et al., 2014), runs through OpenCV DNN on CPU or the
+verified CUDA path according to the selected service preference, with
 the same preprocessing, decoding and per-class non-maximum suppression as
 recording analysis. The worker verifies the model's SHA-256 against the catalog
 before parsing it.
@@ -99,22 +171,36 @@ change, nothing is being tracked and the detector ran within the last 2 seconds,
 it skips the detector for that frame and reports "Still scene · detector resting".
 Any motion or any tracked object runs the detector on every frame.
 
-**Tracking.** Tracks follow ByteTrack (Zhang et al., 2022) on the constant-velocity
-Kalman filter of SORT (Bewley et al., 2016), with the reference implementation's
-noise weights:
+**Tracking.** Tracks follow the two-stage association approach of ByteTrack
+(Zhang et al., 2022) on a constant-velocity Kalman filter as in SORT (Bewley et al.,
+2016). Tracker method `bytetrack-style-iou-kalman-v2` adapts the reference noise
+weights as continuous diffusion rates for irregular sample intervals; it is not
+an exact reproduction of the reference per-frame filter:
 
 1. Predict each track's box with a Kalman filter over centre, aspect ratio, height
    and their velocities. ByteTrack tunes noise per 30 FPS frame; sampled and live
-   frames advance by the elapsed time measured in those reference frames.
+   frames advance by the elapsed time measured in those reference frames. Integrate
+   velocity noise into position uncertainty over that interval, and use the Joseph
+   covariance update to reduce cancellation error. Noise rates stay fixed at the
+   predicted interval's starting height.
+   Normalized detections use the first accepted frame's dimensions as fixed
+   tracking units throughout the run. Resizing a later image therefore does not
+   change stored coordinates, motion uncertainty or normalized track boxes.
+   Actual incoming dimensions remain validated. This preserves coordinates under
+   resizing; it does not compensate for a cropped, rotated or changed camera view.
 2. Match confirmed and recently lost tracks to confident boxes (score ≥ 0.5) by
    IoU × score, using the Hungarian method (Kuhn, 1955) for the optimal
-   assignment.
+   assignment. Classes form independent assignment groups, so no cross-class
+   matrix entries need to be computed. This preserves the optimal feasible match
+   count and cost; a single-class scene retains the original matrix dimensions.
 3. Match tracks still unmatched to low-score boxes (0.1–0.5) by IoU ≥ 0.5. This is
    ByteTrack's key idea: a partly hidden or blurred person keeps their track
    instead of disappearing and returning with a new number.
 4. Confirm a new track when its box is matched again in the next frame (boxes on
    the very first frame are confirmed at once). Start candidates from unmatched
-   boxes scoring ≥ 0.6. Drop tracks unseen for 2 seconds.
+   boxes scoring ≥ 0.6. Retire tracks unseen for more than 2 seconds **before**
+   matching the next frame, including after a sampling pause. A returning box must
+   establish a new track; the exact 2-second boundary remains eligible.
 
 Matching is class-aware: a person box never continues a car track. A run numbers at most
 2,000 tracks; later ones are still followed but unnumbered and counted as not
@@ -122,6 +208,19 @@ retained, so every number in a result has a summary. Each track
 records when it was first and last seen, its scores, a path of up to 32 points,
 and its time inside each rule zone of its class (centre point inside the zone,
 counting gaps up to the rule's `max_gap`).
+
+Long paths retain at most 2,000 regularly spaced hits plus the latest observed
+point. When full, the tracker keeps every other stored hit and doubles the sample
+stride. The reported path includes both observed endpoints and spans the whole
+run. It is a coarse history of sampled detections, not an exact route or evidence
+of movement between samples. Median duration averages the middle two durations
+when the class has an even number of tracks.
+
+The schema remains `intelligent-dvr.tracks.v1`; the method version and tracker
+SHA-256 distinguish the changed algorithm. Existing results remain readable,
+but current-version tracking evaluation requires re-analysis with this source.
+See [algorithm checks and formulas](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/verification/tracking-algorithms-2026-11-11/README.md)
+for generated comparisons and qualification limits.
 
 **Rules.** Observations still come from the existing class-presence rule engine,
 so live and recording observations mean the same thing: a class was present in a
@@ -197,4 +296,4 @@ precision/recall; tracking metrics are the next evaluation step.
 
 ---
 
-[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/7a4261df0de8f2513bbbf02a19ba05d38d3ac4ee/docs/live-detection.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
+[Canonical source](https://github.com/bartytime4life/Intelligent-DVR-Tool/blob/df6377f032b91f9bae49c7786af501bc72ce068e/docs/live-detection.md) · Generated companion; dated evidence, examples and illustrations retain their labels.
